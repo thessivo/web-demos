@@ -1,0 +1,9 @@
+# Keep CRM, revenue scoreboard, scripts, and raw templates private
+SCOREBOARD.md
+leads.csv
+OUTREACH_SCRIPTS.md
+DEPLOY_AND_LEADS_GUIDE.md
+demos/*/outreach.txt
+demos/*/config.json
+scripts/
+templates/

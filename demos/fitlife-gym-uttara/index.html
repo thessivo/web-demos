@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Business Website — Instant Appointment & Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --wa: #16a34a;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+    body.lang-bn { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    .preview-ribbon {
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .preview-ribbon strong { color: #fbbf24; }
+    .preview-ribbon a {
+      background: #fbbf24;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-name { font-weight: 800; font-size: 15.5px; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; color: var(--muted); }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 14px; }
+
+    .hero { padding: 18px 0; }
+    .hero-card {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(23px, 5vw, 36px); font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    .hero p { font-size: 14px; opacity: 0.94; max-width: 600px; margin-bottom: 16px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn-white {
+      background: #fff;
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section { padding: 20px 0; }
+    .sec-title { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .svc-name { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .svc-desc { font-size: 12.5px; color: var(--muted); }
+    .svc-price {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 13px;
+    }
+    .form-group { display: grid; gap: 5px; }
+    .form-label { font-size: 12.5px; font-weight: 700; }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 14px;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); background: #fff; }
+    .btn-submit {
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px;
+      border-radius: 12px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: grid;
+      gap: 7px;
+    }
+    .info-box h3 { font-size: 15.5px; color: var(--text); font-weight: 800; }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 10px;
+      z-index: 45;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
+    }
+    .sticky-call {
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 11px;
+      border-radius: 11px;
+    }
+    .sticky-wa {
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 11px;
+      border-radius: 11px;
+    }
+    footer { text-align: center; padding: 20px 14px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="previewRibbon" class="preview-ribbon" style="display:none;">
+    <span id="previewText"></span>
+    <a id="previewCta" href="#" target="_blank" rel="noopener">Get This Live (৳0/mo Hosting)</a>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div id="brandMark" class="brand-mark">LB</div>
+        <div>
+          <div id="brandName" class="brand-name">Business Name</div>
+          <div id="brandSub" class="brand-sub">Location</div>
+        </div>
+      </a>
+      <div class="lang-toggle">
+        <button type="button" class="lang-btn active" data-lang="bn">বাংলা</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div id="heroBadge" class="hero-badge"></div>
+        <h1 id="heroTitle"></h1>
+        <p id="heroDesc"></p>
+        <div class="hero-btns">
+          <a href="#booking" class="btn-white" data-i18n="bookNow">Book Appointment ↓</a>
+          <a id="mapsHeroBtn" href="#" target="_blank" rel="noopener" class="btn-ghost" data-i18n="directions">📍 Google Maps</a>
+        </div>
+        <div class="stats-row">
+          <div id="stat1"></div>
+          <div id="stat2"></div>
+          <div id="stat3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <h2 class="sec-title" data-i18n="servicesTitle">Our Services & Fees</h2>
+      <div id="servicesGrid" class="services-grid"></div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="booking-card">
+        <h2 class="sec-title" style="margin-bottom:0;" data-i18n="bookHeading">Instant WhatsApp Appointment / Inquiry</h2>
+        <div class="form-group">
+          <label class="form-label" for="bName" data-i18n="lblName">Your Name *</label>
+          <input id="bName" class="form-input" type="text" placeholder="e.g. Mahmudul Hasan" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bPhone" data-i18n="lblPhone">Mobile Number *</label>
+          <input id="bPhone" class="form-input" type="tel" placeholder="017XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bService" data-i18n="lblService">Select Service</label>
+          <select id="bService" class="form-input"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bTime" data-i18n="lblTime">Preferred Day / Time</label>
+          <input id="bTime" class="form-input" type="text" placeholder="e.g. Tomorrow 6:00 PM" />
+        </div>
+        <button type="button" id="submitBooking" class="btn-submit" data-i18n="btnConfirm">💬 Confirm on WhatsApp</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>📍 <span data-i18n="locTitle">Location & Visiting Hours</span></h3>
+          <div id="addrLine"></div>
+          <div id="hoursLine"></div>
+          <a id="mapsBtn" href="#" target="_blank" rel="noopener" class="map-btn" data-i18n="openMap">Open in Google Maps ↗</a>
+        </div>
+        <div class="info-box">
+          <h3>⭐ <span data-i18n="revTitle">Verified Google Reviews</span></h3>
+          <div id="reviewsList" style="display:grid; gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footerLine"></footer>
+
+  <div class="sticky-bar">
+    <a id="stickyCall" href="#" class="sticky-call" data-i18n="callNow">📞 Call Now</a>
+    <a href="#booking" class="sticky-wa" data-i18n="bookSticky">💬 Book on WhatsApp</a>
+  </div>
+
+  <script>
+    /* === BIZ_CONFIG_START === */
+    const BIZ_CONFIG = {
+  "slug": "fitlife-gym-uttara",
+  "niche": "Fitness Center / Gym (Uttara)",
+  "isPreviewDemo": true,
+  "defaultLang": "bn",
+  "theme": "emerald",
+  "name": "Fitlife Gym — Uttara",
+  "mark": "FG",
+  "subEn": "Certified Fitness & Strength Training · Uttara Sector 14",
+  "subBn": "সার্টিফায়েড ফিটনেস ও জিম সেন্টার · উত্তরা সেক্টর ১৪",
+  "badgeEn": "★ 4.5 Google Rating (46 Reviews) · Sports Science Trainers",
+  "badgeBn": "★ ৪.৫ গুগল রেটিং (৪৬টি রিভিউ) · স্পোর্টস সায়েন্স ট্রেইনার",
+  "heroTitleEn": "Fitlife Gym Uttara — Train Smarter With University-Trained Coaches",
+  "heroTitleBn": "Fitlife Gym উত্তরা — দক্ষ ও শিক্ষিত ট্রেইনারদের সাথে ফিটনেস গড়ুন",
+  "heroDescEn": "Public-university Sports Science graduate trainers at Gausul Azam Ave, Uttara. Book a free gym visit or check membership plans on WhatsApp.",
+  "heroDescBn": "পাবলিক বিশ্ববিদ্যালয়ের স্পোর্টস সায়েন্স গ্র্যাজুয়েট ট্রেইনারদের গাইডলাইন। মেম্বারশিপ প্যাকেজ জানতে বা ফ্রি ট্রায়াল বুক করতে ২০ সেকেন্ডে WhatsApp করুন।",
+  "statsEn": [
+    "★ 4.5 (46 Reviews)",
+    "⏱ 7 AM – 11 PM",
+    "📍 Uttara Sec 14"
+  ],
+  "statsBn": [
+    "★ ৪.৫ (৪৬ রিভিউ)",
+    "⏱ সকাল ৭টা – রাত ১১টা",
+    "📍 উত্তরা সেক্টর ১৪"
+  ],
+  "phone": "01306237799",
+  "whatsapp": "8801306237799",
+  "agencyName": "Thessivo Web Studio",
+  "agencyWhatsapp": "8801617766022",
+  "addressEn": "Home 29, PUL Tower (ILLIYEEN Building), 14 Gausul Azam Ave, Uttara, Dhaka 1230",
+  "addressBn": "বাসা ২৯, পিইউএল টাওয়ার (ইল্লিয়ীন বিল্ডিং), ১৪ গাউসুল আজম এভিনিউ, উত্তরা সেক্টর ১৪, ঢাকা ১২৩০",
+  "hoursEn": "Sat–Thu: 7:00 AM – 11:00 PM · Friday: 5:00 PM – 11:00 PM",
+  "hoursBn": "শনি–বৃহঃ: সকাল ৭:০০টা – রাত ১১:০০টা · শুক্রবার: বিকাল ৫টা – রাত ১১টা",
+  "mapsUrl": "https://www.google.com/maps/place/Fitlife+Gym+-+Uttara+Branch/@23.8691301,90.3893275,17z/",
+  "services": [
+    {
+      "nameEn": "Monthly / Quarterly Membership",
+      "nameBn": "মান্থলি ও কোয়ার্টারলি মেম্বারশিপ",
+      "descEn": "Full strength, cardio & weight training access",
+      "descBn": "সম্পূর্ণ স্ট্রেংথ, কার্ডিও ও ওয়েট ট্রেইনিং এক্সেস",
+      "price": "Join Now"
+    },
+    {
+      "nameEn": "1-on-1 Personal Training",
+      "nameBn": "পার্সোনাল ট্রেইনিং প্রোগ্রাম",
+      "descEn": "Guided by Sports Science graduate coaches",
+      "descBn": "স্পোর্টস সায়েন্স গ্র্যাজুয়েট কোচদের সরাসরি গাইডলাইন",
+      "price": "Most Popular"
+    },
+    {
+      "nameEn": "Fat Loss & Body Transformation",
+      "nameBn": "ফ্যাট লস ও বডি ট্রান্সফরমেশন",
+      "descEn": "Custom workout + nutrition roadmap",
+      "descBn": "কাস্টম ওয়ার্কআউট ও ডায়েট গাইডলাইন",
+      "price": "Goal Plan"
+    },
+    {
+      "nameEn": "Free Trial Visit / Tour",
+      "nameBn": "ফ্রি জিম ভিজিট ও কনসালটেশন",
+      "descEn": "Visit our Uttara Sector 14 floor before joining",
+      "descBn": "ভর্তির আগে সরাসরি জিম ও ইকুইপমেন্ট দেখে যান",
+      "price": "Free Visit"
+    }
+  ],
+  "reviews": [
+    {
+      "textEn": "Their training is best — educated trainers graduated in Sports Science from public universities.",
+      "textBn": "পাবলিক বিশ্ববিদ্যালয়ের স্পোর্টস সায়েন্স ট্রেইনার — ট্রেইনিং মান সেরা!",
+      "author": "Nafiur Rahman"
+    },
+    {
+      "textEn": "Insane gym! Been here for 2 years, zero complaints.",
+      "textBn": "২ বছর ধরে এখানে জিম করছি — কোনো অভিযোগ নেই, দারুণ পরিবেশ!",
+      "author": "Dayee Toqi"
+    }
+  ]
+};
+    /* === BIZ_CONFIG_END === */
+
+    const THEMES = {
+      teal:     { accent: "#0f766e", dark: "#115e59", soft: "#ccfbf1" },
+      navy:     { accent: "#1d4ed8", dark: "#1e3a8a", soft: "#dbeafe" },
+      emerald:  { accent: "#047857", dark: "#065f46", soft: "#d1fae5" },
+      burgundy: { accent: "#9f1239", dark: "#881337", soft: "#ffe4e6" }
+    };
+
+    const DICT = {
+      en: {
+        bookNow: "Book Appointment ↓", directions: "📍 Google Maps",
+        servicesTitle: "Our Services & Packages", bookHeading: "Instant WhatsApp Booking",
+        lblName: "Your Full Name *", lblPhone: "Mobile Number *",
+        lblService: "Select Service", lblTime: "Preferred Day & Time",
+        btnConfirm: "💬 Confirm Booking on WhatsApp",
+        locTitle: "Location & Hours", openMap: "Open in Google Maps ↗",
+        revTitle: "Customer Reviews", callNow: "📞 Call Now", bookSticky: "💬 Book Now"
+      },
+      bn: {
+        bookNow: "অ্যাপয়েন্টমেন্ট বুক করুন ↓", directions: "📍 গুগল ম্যাপ",
+        servicesTitle: "আমাদের সেবাসমূহ ও ফি", bookHeading: "২০ সেকেন্ডে WhatsApp-এ বুকিং দিন",
+        lblName: "আপনার নাম *", lblPhone: "মোবাইল নম্বর *",
+        lblService: "সার্ভিস সিলেক্ট করুন", lblTime: "পছন্দের দিন ও সময়",
+        btnConfirm: "💬 WhatsApp-এ সিরিয়াল কনফার্ম করুন",
+        locTitle: "ঠিকানা ও সময়সূচী", openMap: "গুগল ম্যাপে লোকেশন দেখুন ↗",
+        revTitle: "কাস্টমার রিভিউ", callNow: "📞 কল করুন", bookSticky: "💬 বুকিং দিন"
+      }
+    };
+
+    let lang = BIZ_CONFIG.defaultLang || "bn";
+
+    function render() {
+      const t = THEMES[BIZ_CONFIG.theme] || THEMES.teal;
+      document.documentElement.style.setProperty("--accent", t.accent);
+      document.documentElement.style.setProperty("--accent-dark", t.dark);
+      document.documentElement.style.setProperty("--accent-soft", t.soft);
+
+      document.body.classList.toggle("lang-bn", lang === "bn");
+      document.title = `${BIZ_CONFIG.name} — ${lang === "bn" ? BIZ_CONFIG.subBn : BIZ_CONFIG.subEn}`;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (DICT[lang][el.dataset.i18n]) el.textContent = DICT[lang][el.dataset.i18n];
+      });
+
+      document.getElementById("brandMark").textContent = BIZ_CONFIG.mark;
+      document.getElementById("brandName").textContent = BIZ_CONFIG.name;
+      document.getElementById("brandSub").textContent = lang === "bn" ? BIZ_CONFIG.subBn : BIZ_CONFIG.subEn;
+      document.getElementById("heroBadge").textContent = lang === "bn" ? BIZ_CONFIG.badgeBn : BIZ_CONFIG.badgeEn;
+      document.getElementById("heroTitle").textContent = lang === "bn" ? BIZ_CONFIG.heroTitleBn : BIZ_CONFIG.heroTitleEn;
+      document.getElementById("heroDesc").textContent = lang === "bn" ? BIZ_CONFIG.heroDescBn : BIZ_CONFIG.heroDescEn;
+
+      const stats = lang === "bn" ? BIZ_CONFIG.statsBn : BIZ_CONFIG.statsEn;
+      document.getElementById("stat1").textContent = stats[0] || "";
+      document.getElementById("stat2").textContent = stats[1] || "";
+      document.getElementById("stat3").textContent = stats[2] || "";
+
+      document.getElementById("mapsHeroBtn").href = BIZ_CONFIG.mapsUrl;
+      document.getElementById("mapsBtn").href = BIZ_CONFIG.mapsUrl;
+      document.getElementById("stickyCall").href = `tel:${BIZ_CONFIG.phone}`;
+      document.getElementById("addrLine").textContent = lang === "bn" ? BIZ_CONFIG.addressBn : BIZ_CONFIG.addressEn;
+      document.getElementById("hoursLine").textContent = lang === "bn" ? BIZ_CONFIG.hoursBn : BIZ_CONFIG.hoursEn;
+
+      document.getElementById("servicesGrid").innerHTML = BIZ_CONFIG.services.map(s => `
+        <div class="svc-card">
+          <div>
+            <div class="svc-name">${lang === "bn" ? s.nameBn : s.nameEn}</div>
+            <div class="svc-desc">${lang === "bn" ? s.descBn : s.descEn}</div>
+          </div>
+          <span class="svc-price">${s.price}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("bService").innerHTML = BIZ_CONFIG.services.map(s =>
+        `<option value="${s.nameEn}">${lang === "bn" ? s.nameBn : s.nameEn} (${s.price})</option>`
+      ).join("");
+
+      document.getElementById("reviewsList").innerHTML = BIZ_CONFIG.reviews.map(r => `
+        <div>★★★★★ "${lang === "bn" ? r.textBn : r.textEn}" — <strong>${r.author}</strong></div>
+      `).join("");
+
+      if (BIZ_CONFIG.isPreviewDemo) {
+        const ribbon = document.getElementById("previewRibbon");
+        ribbon.style.display = "flex";
+        document.getElementById("previewText").innerHTML = `<strong>FREE PREVIEW DEMO</strong> for <strong>${BIZ_CONFIG.name}</strong>`;
+        const msg = encodeURIComponent(`Assalamu Alaikum! I saw the free preview website for ${BIZ_CONFIG.name} and want to make it live.`);
+        document.getElementById("previewCta").href = `https://wa.me/${BIZ_CONFIG.agencyWhatsapp}?text=${msg}`;
+      }
+      document.getElementById("footerLine").textContent = `© ${new Date().getFullYear()} ${BIZ_CONFIG.name} · Powered by ${BIZ_CONFIG.agencyName}`;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
+    document.getElementById("submitBooking").addEventListener("click", () => {
+      const name = document.getElementById("bName").value.trim();
+      const phone = document.getElementById("bPhone").value.trim();
+      const service = document.getElementById("bService").value;
+      const time = document.getElementById("bTime").value.trim() || "As soon as available";
+      if (!name || phone.length < 10) {
+        alert(lang === "bn" ? "দয়া করে আপনার নাম ও সঠিক মোবাইল নম্বর দিন।" : "Please enter your name and mobile number.");
+        return;
+      }
+      const txt = [
+        `📅 *NEW BOOKING — ${BIZ_CONFIG.name}*`,
+        `Service: ${service}`,
+        `Preferred Time: ${time}`,
+        `👤 Name: ${name}`,
+        `📞 Phone: ${phone}`
+      ].join("\n");
+      window.open(`https://wa.me/${BIZ_CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+    });
+
+    render();
+  </script>
+</body>
+</html>

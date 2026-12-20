@@ -3,81 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Local Business — Official Website</title>
+  <title>Official Website</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Default: Nordic Clinical Sanctuary (Dental) */
     :root {
-      --bg: #f8f7f4;
+      --bg: #f8f7f3;
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #526071;
-      --border: rgba(15, 23, 42, 0.08);
-      --accent: #0d6e6e;
-      --accent-2: #064e4e;
-      --accent-glow: rgba(13, 110, 110, 0.16);
-      --accent-soft: #e6f4f4;
-      --gold: #d4a017;
-      --wa: #16a34a;
-      --wa-dark: #15803d;
-      --radius: 18px;
-      --shadow-sm: 0 2px 12px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+      --surface-alt: #efece4;
+      --ink: #0e1a1c;
+      --muted: #4b5d60;
+      --hairline: rgba(14, 26, 28, 0.12);
+      --primary: #0b4f5c;
+      --on-primary: #ffffff;
+      --accent: #b88b4a;
+      --hero-scrim-top: rgba(8, 22, 26, 0.25);
+      --hero-scrim-bot: rgba(8, 22, 26, 0.88);
+      --font-display: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      --font-body: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      --radius: 14px;
+      --wa: #15803d;
+    }
+
+    /* World 2: Parisian Bridal Atelier (Salon) */
+    body.world-atelier {
+      --bg: #faf4ee;
+      --surface: #ffffff;
+      --surface-alt: #f2e6dc;
+      --ink: #27131a;
+      --muted: #6e4e58;
+      --hairline: rgba(39, 19, 26, 0.13);
+      --primary: #5e1d35;
+      --on-primary: #ffffff;
+      --accent: #b6737d;
+      --hero-scrim-top: rgba(30, 10, 18, 0.24);
+      --hero-scrim-bot: rgba(30, 10, 18, 0.90);
+      --font-display: 'Bodoni Moda', 'Hind Siliguri', serif;
+      --font-body: 'Jost', 'Hind Siliguri', sans-serif;
+      --radius: 12px;
+    }
+
+    /* World 3: Kinetic Athletic Obsidian (Gym) */
+    body.world-kinetic {
+      --bg: #0b0c0e;
+      --surface: #14161a;
+      --surface-alt: #1d2026;
+      --ink: #f5f6f8;
+      --muted: #9aa1ad;
+      --hairline: rgba(245, 246, 248, 0.12);
+      --primary: #f97316;
+      --on-primary: #0b0c0e;
+      --accent: #22c55e;
+      --hero-scrim-top: rgba(11, 12, 14, 0.35);
+      --hero-scrim-bot: rgba(11, 12, 14, 0.96);
+      --font-display: 'Barlow Condensed', 'Hind Siliguri', sans-serif;
+      --font-body: 'Barlow', 'Hind Siliguri', sans-serif;
+      --radius: 8px;
+    }
+
+    /* World 4: Oxford Academic Prestige (IELTS Academy) */
+    body.world-academia {
+      --bg: #f6f2e9;
+      --surface: #ffffff;
+      --surface-alt: #ebe4d5;
+      --ink: #131c31;
+      --muted: #4b556b;
+      --hairline: rgba(19, 28, 49, 0.14);
+      --primary: #14213d;
+      --on-primary: #ffffff;
+      --accent: #a87b2d;
+      --hero-scrim-top: rgba(14, 23, 44, 0.30);
+      --hero-scrim-bot: rgba(14, 23, 44, 0.92);
+      --font-display: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      --font-body: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      --radius: 12px;
+    }
+
+    /* World 5: Refined Family Dental Navy */
+    body.world-clinical-navy {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #e8eef5;
+      --ink: #0f1d32;
+      --muted: #4a5d78;
+      --hairline: rgba(15, 29, 50, 0.12);
+      --primary: #123663;
+      --on-primary: #ffffff;
+      --accent: #0ea5e9;
+      --hero-scrim-top: rgba(10, 24, 48, 0.25);
+      --hero-scrim-bot: rgba(10, 24, 48, 0.89);
+      --font-display: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      --font-body: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { overflow-x: hidden; scroll-behavior: smooth; }
+    html, body { overflow-x: hidden; }
+    ::selection { background: var(--primary); color: var(--on-primary); }
+
     body {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, sans-serif;
+      font-family: var(--font-body);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      padding-bottom: 92px;
+      padding-bottom: 88px;
       -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
-    body.lang-bn { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; }
+    body.lang-bn { font-family: 'Hind Siliguri', var(--font-body); }
+    img { display: block; max-width: 100%; }
     button, input, select { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
     a { text-decoration: none; color: inherit; }
 
-    /* Subtle Preview Bar */
-    .preview-ribbon {
-      background: #0b1120;
-      color: #e2e8f0;
-      font-size: 11.5px;
-      padding: 7px 12px;
+    /* Minimal Preview Strip */
+    .preview-strip {
+      background: #101114;
+      color: #e4e4e7;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      letter-spacing: 0.01em;
     }
-    .preview-ribbon strong { color: #fcd34d; }
-    .preview-ribbon a {
-      background: linear-gradient(135deg, #fcd34d, #f59e0b);
-      color: #0b1120;
+    .preview-strip strong { color: #f6c95b; }
+    .preview-strip a {
+      background: #f6c95b;
+      color: #101114;
       font-weight: 800;
-      padding: 3px 11px;
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
-    /* Glass Header */
-    .header {
+    /* Clean Architectural Top Bar */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(248, 247, 244, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
     }
-    .header-inner {
-      max-width: 1060px;
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -86,475 +163,512 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
       color: var(--ink);
     }
     .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 17px;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--ink);
       display: grid;
       place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px var(--accent-glow);
     }
-    .brand-meta { min-width: 0; }
+    body.world-kinetic .brand-mark {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
     .brand-name {
-      font-weight: 800;
-      font-size: 15.5px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.05;
       letter-spacing: -0.01em;
-      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .brand-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
-      flex-shrink: 0;
+    body.world-kinetic .brand-name {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 21px;
     }
 
-    .lang-toggle {
+    .lang-switch {
       display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
       border-radius: 999px;
-      padding: 3px;
-      box-shadow: var(--shadow-sm);
+      padding: 2px;
+      background: var(--surface);
       flex-shrink: 0;
     }
     .lang-btn {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       color: var(--muted);
-      transition: all 0.2s ease;
+      transition: background 0.18s ease, color 0.18s ease;
     }
     .lang-btn.active {
       background: var(--ink);
-      color: #fff;
+      color: var(--bg);
     }
 
-    .container { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
-
-    /* Luxury Editorial Hero */
-    .hero { padding: 18px 0 8px; }
-    .hero-shell {
+    /* Full-Bleed Photographic Editorial Hero (Zero Boxy Template Feel!) */
+    .hero-stage {
       position: relative;
-      border-radius: 26px;
+      min-height: 500px;
+      display: flex;
+      align-items: flex-end;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 10% 90%, rgba(212, 160, 23, 0.20) 0%, transparent 46%),
-        linear-gradient(145deg, #0b1320 0%, var(--accent-2) 52%, var(--accent) 100%);
-      color: #fff;
-      padding: 26px 20px 22px;
-      box-shadow: var(--shadow-lg);
+      background: #111317;
+      border-bottom: 1px solid var(--hairline);
     }
-    .hero-grid-overlay {
+    @media (min-width: 820px) { .hero-stage { min-height: 600px; } }
+    .hero-photo-wrap {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
+      overflow: hidden;
     }
-    .hero-content { position: relative; z-index: 2; }
-
-    .google-pill {
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--hero-scrim-top) 0%, rgba(0,0,0,0.44) 42%, var(--hero-scrim-bot) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 18px 28px;
+      color: #ffffff;
+    }
+    .hero-meta-line {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.20);
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(10, 12, 16, 0.62);
+      backdrop-filter: blur(8px);
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       margin-bottom: 14px;
     }
-    .g-star { color: #fbbf24; }
+    .star-inline { color: #fbbf24; display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
 
-    .hero h1 {
-      font-family: 'Playfair Display', 'Hind Siliguri', serif;
-      font-size: clamp(25px, 5.2vw, 40px);
+    .hero-inner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 6.8vw, 58px);
       font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
-      max-width: 650px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 720px;
+      margin-bottom: 12px;
+      text-wrap: balance;
     }
-    .hero p {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 560px;
-      margin-bottom: 18px;
+    body.lang-bn .hero-inner h1 {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: clamp(27px, 5.8vw, 48px);
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+    }
+    body.world-kinetic:not(.lang-bn) .hero-inner h1 {
+      text-transform: uppercase;
+      font-size: clamp(38px, 7.5vw, 68px);
+      line-height: 0.98;
+      letter-spacing: 0.01em;
     }
 
-    .hero-cta-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .hero-desc {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 540px;
       margin-bottom: 20px;
     }
-    .btn-primary {
-      background: #ffffff;
-      color: var(--ink);
-      font-weight: 800;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-hero-main {
+      background: var(--primary);
+      color: var(--on-primary);
       font-size: 13.5px;
-      padding: 12px 18px;
-      border-radius: 13px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: var(--radius);
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-      transition: transform 0.18s ease;
+      min-height: 46px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
-    .btn-primary:hover { transform: translateY(-2px); }
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      font-weight: 700;
+    .btn-hero-main:hover { transform: translateY(-2px); opacity: 0.94; }
+    .btn-hero-map {
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
       font-size: 13.5px;
-      padding: 12px 16px;
-      border-radius: 13px;
+      font-weight: 600;
+      padding: 13px 18px;
+      border-radius: var(--radius);
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      backdrop-filter: blur(8px);
+      min-height: 46px;
+      background: rgba(0, 0, 0, 0.24);
     }
 
-    /* Floating Metric Glass Strip */
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    /* Kinetic Marquee (Shown in Gym / Atelier for rhythm without clutter) */
+    .ribbon-ticker {
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 11px 0;
+      white-space: nowrap;
     }
-    .h-metric {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 10px 10px;
-      backdrop-filter: blur(8px);
+    .ribbon-track {
+      display: inline-flex;
+      gap: 32px;
+      animation: tickerRun 24s linear infinite;
     }
-    .h-metric-val {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.2;
-    }
-    .h-metric-lbl {
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.75);
-      margin-top: 2px;
-    }
-
-    /* Sections */
-    .section { padding: 22px 0 8px; }
-    .sec-kicker {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
+    .ribbon-item {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
     }
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+    .ribbon-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+    @keyframes tickerRun { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* Container & Generous Editorial Rhythm */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .section {
+      padding: 40px 0 8px;
     }
     .sec-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      text-wrap: balance;
     }
-    .sec-hint {
-      font-size: 12px;
+    body.lang-bn .sec-title {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: clamp(23px, 4.5vw, 32px);
+      line-height: 1.25;
+    }
+    .sec-lead {
+      font-size: 14px;
       color: var(--muted);
-      font-weight: 600;
+      max-width: 58ch;
+      margin-bottom: 22px;
     }
 
-    /* Interactive Selectable Service Cards */
-    .services-grid {
+    /* Interactive Band Score Recommender (Academia / IELTS World Special!) */
+    .band-box {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .band-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .band-pill {
+      padding: 9px 15px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid var(--hairline);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg);
+      transition: all 0.18s ease;
+    }
+    .band-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .band-rec {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
+    }
+    .band-rec strong { color: var(--ink); }
+
+    /* Asymmetric Editorial Feature Split (When second photo exists, e.g. Bridal Atelier) */
+    .atelier-feature {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 680px) { .services-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
-    .svc-card {
+      gap: 18px;
+      align-items: center;
+      margin-top: 28px;
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--hairline);
       border-radius: var(--radius);
-      padding: 15px 16px;
+      overflow: hidden;
+    }
+    @media (min-width: 720px) { .atelier-feature { grid-template-columns: 0.95fr 1.05fr; } }
+    .atelier-feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .atelier-feature-copy { padding: 20px; }
+    .atelier-feature-copy h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    body.lang-bn .atelier-feature-copy h3 { font-family: 'Hind Siliguri', sans-serif; font-size: 21px; }
+    .atelier-feature-copy p { font-size: 13.5px; color: var(--muted); }
+
+    /* Hairline Editorial Service Menu (Replaces Generic AI Icon Cards!) */
+    .menu-list {
+      border-top: 1px solid var(--hairline);
+    }
+    .menu-row {
+      width: 100%;
+      text-align: left;
+      padding: 18px 12px;
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: center;
-      gap: 13px;
-      text-align: left;
-      width: 100%;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s ease;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.2s ease, padding-left 0.2s ease;
     }
-    .svc-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07);
+    .menu-row:hover { background: var(--surface-alt); }
+    .menu-row.selected {
+      background: var(--surface);
+      padding-left: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
     }
-    .svc-card.selected {
-      border-color: var(--accent);
-      background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);
-      box-shadow: 0 10px 24px var(--accent-glow);
-    }
-    .svc-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: var(--accent-soft);
-      color: var(--accent);
+    .menu-row-left { display: flex; align-items: flex-start; gap: 13px; flex: 1; min-width: 0; }
+    .radio-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      margin-top: 2px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      transition: all 0.18s ease;
     }
-    .svc-card.selected .svc-icon {
-      background: var(--accent);
-      color: #fff;
+    .menu-row.selected .radio-dot {
+      border-color: var(--primary);
+      background: var(--primary);
     }
-    .svc-body { flex: 1; min-width: 0; }
-    .svc-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
-    .svc-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .svc-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent-2);
-      background: var(--accent-soft);
-      padding: 4px 9px;
+    .radio-dot svg { opacity: 0; color: var(--on-primary); transition: opacity 0.18s ease; }
+    .menu-row.selected .radio-dot svg { opacity: 1; }
+
+    .menu-name { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .menu-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .menu-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
       border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink);
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .menu-row.selected .menu-pill {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
 
-    /* Interactive Appointment Studio Widget */
-    .booking-shell {
+    /* Clean Direct Booking Block */
+    .booking-panel {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 20px 18px;
-      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 24px 18px;
       display: grid;
-      gap: 14px;
+      gap: 16px;
     }
-    .booking-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .booking-top h2 { font-size: 18px; font-weight: 800; }
-    .fast-badge {
-      background: #dcfce7;
-      color: #166534;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .slot-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    @media (min-width: 720px) { .booking-panel { padding: 30px 28px; } }
+    .slot-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .slot-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
       background: var(--bg);
-      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
       transition: all 0.16s ease;
     }
     .slot-pill.active {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #fff;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
     }
 
-    .form-row {
+    .form-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
     }
-    @media (min-width: 580px) { .form-row { grid-template-columns: 1fr 1fr; } }
-    .form-group { display: grid; gap: 5px; }
-    .form-label { font-size: 12px; font-weight: 700; color: var(--ink); }
-    .form-input {
+    @media (min-width: 600px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .field input, .field select {
+      min-height: 46px;
       width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
+      padding: 10px 13px;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
       background: var(--bg);
-      font-size: 13.5px;
+      color: var(--ink);
+      font-size: 14px;
       outline: none;
-      transition: border-color 0.16s ease, background 0.16s ease;
     }
-    .form-input:focus { border-color: var(--accent); background: #fff; }
+    .field input:focus, .field select:focus { border-color: var(--primary); }
 
-    .btn-wa-book {
+    .btn-confirm {
+      min-height: 50px;
       width: 100%;
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #fff;
-      font-weight: 800;
-      font-size: 14.5px;
-      padding: 14px 16px;
-      border-radius: 14px;
+      background: var(--wa);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--radius);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
-      transition: transform 0.16s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
-    .btn-wa-book:hover { transform: translateY(-1px); }
+    .btn-confirm:hover { opacity: 0.94; transform: translateY(-1px); }
 
-    /* Reviews + Location Cards */
-    .split-grid {
+    /* Editorial Quotes & Address Split */
+    .footer-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 24px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 32px;
     }
-    @media (min-width: 700px) { .split-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 740px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
 
-    .card-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      gap: 12px;
+    .quote-block {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
     }
-    .panel-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 15.5px;
-      font-weight: 800;
-    }
-    .panel-title svg { color: var(--accent); flex-shrink: 0; }
-
-    .review-item {
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13px;
+    .quote-block:last-child { border-bottom: none; }
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-style: italic;
+      line-height: 1.4;
       color: var(--ink);
+      margin-bottom: 6px;
     }
-    .rev-stars { color: #f59e0b; font-size: 12px; letter-spacing: 2px; margin-bottom: 4px; }
-    .rev-author {
-      margin-top: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .g-verified { color: #16a34a; font-size: 11px; font-weight: 700; }
+    body.lang-bn .quote-text { font-family: 'Hind Siliguri', sans-serif; font-style: normal; font-size: 15px; }
+    .quote-by { font-size: 12px; font-weight: 700; color: var(--muted); }
 
-    .loc-detail {
+    .visit-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
+      margin-bottom: 12px;
     }
-    .loc-detail svg { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
-    .map-cta {
+    .visit-row svg { color: var(--primary); flex-shrink: 0; margin-top: 3px; }
+    .btn-dir {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--ink);
-      color: #fff;
-      font-size: 13px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 11px 16px;
-      border-radius: 12px;
-      width: 100%;
+      margin-top: 4px;
     }
 
     footer {
       text-align: center;
-      padding: 24px 16px 10px;
+      padding: 28px 18px 10px;
       font-size: 12px;
       color: var(--muted);
     }
 
-    /* Floating Dock */
-    .dock {
+    /* Minimal Sticky Action Bar */
+    .action-dock {
       position: fixed;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 520px;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(14px);
-      padding: 8px;
-      border-radius: 18px;
-      display: grid;
-      grid-template-columns: 1fr 1.45fr;
-      gap: 8px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--hairline);
+      padding: 10px 14px;
       z-index: 48;
     }
+    .action-dock-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 10px;
+    }
     .dock-call {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      min-height: 46px;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
       font-weight: 700;
-      font-size: 13px;
-      padding: 11px 12px;
-      border-radius: 12px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
     }
-    .dock-wa {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #fff;
-      font-weight: 800;
+    .dock-book {
+      min-height: 46px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--radius);
+      font-weight: 700;
       font-size: 13.5px;
-      padding: 11px 14px;
-      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -563,132 +677,139 @@
   </style>
 </head>
 <body>
-  <div id="previewRibbon" class="preview-ribbon" style="display:none;">
+
+  <div id="previewRibbon" class="preview-strip" style="display:none;">
     <span id="previewText"></span>
-    <a id="previewCta" href="#" target="_blank" rel="noopener">Make This Live (৳0/mo Hosting)</a>
+    <a id="previewCta" href="#" target="_blank" rel="noopener">Launch Live (৳0/mo)</a>
   </div>
 
-  <header class="header">
-    <div class="header-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="#" class="brand">
         <div id="brandMark" class="brand-mark">DL</div>
-        <div class="brand-meta">
-          <div id="brandName" class="brand-name">Business Name</div>
-          <div class="brand-status">
-            <span class="pulse-dot"></span>
-            <span id="brandSub">Open Today · Dhaka</span>
-          </div>
-        </div>
+        <div id="brandName" class="brand-name">Business Name</div>
       </a>
-      <div class="lang-toggle">
+      <div class="lang-switch">
         <button type="button" class="lang-btn active" data-lang="bn">বাংলা</button>
         <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
   </header>
 
+  <!-- Full-Bleed Photographic Hero -->
+  <section class="hero-stage">
+    <div class="hero-photo-wrap" id="heroPhotoWrap">
+      <img id="heroPhoto" class="hero-photo" src="assets/hero.jpg" alt="Studio Interior" />
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <div class="hero-meta-line">
+        <span class="star-inline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span id="heroBadge"></span>
+        </span>
+      </div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroDesc" class="hero-desc"></p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-hero-main">
+          <span data-i18n="bookNow">Book Appointment</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a id="mapsHeroBtn" href="#" target="_blank" rel="noopener" class="btn-hero-map">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-i18n="directions">Google Maps</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Horizontal Info Strip -->
+  <div class="ribbon-ticker" aria-hidden="true">
+    <div id="ribbonTrack" class="ribbon-track"></div>
+  </div>
+
   <main class="container">
-    <section class="hero">
-      <div class="hero-shell">
-        <div class="hero-grid-overlay"></div>
-        <div class="hero-content">
-          <div class="google-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="g-star"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span id="heroBadge"></span>
-          </div>
-          <h1 id="heroTitle"></h1>
-          <p id="heroDesc"></p>
-
-          <div class="hero-cta-row">
-            <a href="#booking" class="btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span data-i18n="bookNow">Book Appointment</span>
-            </a>
-            <a id="mapsHeroBtn" href="#" target="_blank" rel="noopener" class="btn-glass">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span data-i18n="directions">Google Maps</span>
-            </a>
-          </div>
-
-          <div class="hero-metrics" id="heroMetrics"></div>
-        </div>
+    <!-- Optional Band Score Interactive Recommender (IELTS Academia world) -->
+    <section id="bandSection" class="section" style="display:none; padding-bottom:0;">
+      <div class="band-box">
+        <h2 class="sec-title" style="font-size:22px; margin-bottom:4px;" data-i18n="bandTitle">What is your target IELTS band?</h2>
+        <div id="bandPills" class="band-pills"></div>
+        <div id="bandRec" class="band-rec"></div>
       </div>
     </section>
 
+    <!-- Editorial Hairline Service Menu -->
     <section class="section" id="services">
-      <div class="sec-kicker" data-i18n="kickerServices">SIGNATURE SERVICES</div>
-      <div class="sec-head">
-        <h2 class="sec-title" data-i18n="servicesTitle">Tap Any Service to Book</h2>
-        <span class="sec-hint" data-i18n="tapSelect">Instant slot</span>
+      <h2 class="sec-title" data-i18n="servicesTitle">Signature Services</h2>
+      <p class="sec-lead" data-i18n="servicesLead">Tap any service below to select it for your instant WhatsApp reservation.</p>
+      <div id="servicesMenu" class="menu-list"></div>
+
+      <!-- Optional Editorial Feature Photo Split (e.g. Salon Bridal Spotlight) -->
+      <div id="atelierFeature" class="atelier-feature" style="display:none;">
+        <img id="featureImg" src="" alt="Featured Look" loading="lazy" />
+        <div class="atelier-feature-copy">
+          <h3 id="featureTitle"></h3>
+          <p id="featureDesc"></p>
+        </div>
       </div>
-      <div id="servicesGrid" class="services-grid"></div>
     </section>
 
+    <!-- Direct Reservation Panel -->
     <section class="section" id="booking">
-      <div class="booking-shell">
-        <div class="booking-top">
-          <div>
-            <div class="sec-kicker" style="margin-bottom:2px;" data-i18n="kickerBook">DIRECT RESERVATION</div>
-            <h2 data-i18n="bookHeading">Book in 20 Seconds</h2>
-          </div>
-          <span class="fast-badge" data-i18n="noWait">No Waiting</span>
+      <h2 class="sec-title" data-i18n="bookHeading">Reserve Your Visit</h2>
+      <p class="sec-lead" data-i18n="bookSub">Pick a convenient time slot — your request opens directly in WhatsApp with zero waiting.</p>
+
+      <div class="booking-panel">
+        <div class="field">
+          <label for="bService" data-i18n="lblService">Selected Service</label>
+          <select id="bService"></select>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="bService" data-i18n="lblService">Selected Service</label>
-          <select id="bService" class="form-input"></select>
-        </div>
-
-        <div class="form-group">
-          <span class="form-label" data-i18n="lblSlot">Choose Preferred Time Slot</span>
+        <div class="field">
+          <label data-i18n="lblSlot">Preferred Time Slot</label>
           <div id="slotGrid" class="slot-grid"></div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="bName" data-i18n="lblName">Your Full Name *</label>
-            <input id="bName" class="form-input" type="text" placeholder="e.g. Mahmudul Hasan" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="bName" data-i18n="lblName">Your Full Name *</label>
+            <input id="bName" type="text" placeholder="e.g. Mahmudul Hasan" />
           </div>
-          <div class="form-group">
-            <label class="form-label" for="bPhone" data-i18n="lblPhone">Mobile Number *</label>
-            <input id="bPhone" class="form-input" type="tel" placeholder="017XXXXXXXX" />
+          <div class="field">
+            <label for="bPhone" data-i18n="lblPhone">Mobile Number *</label>
+            <input id="bPhone" type="tel" placeholder="017XXXXXXXX" />
           </div>
         </div>
 
-        <button type="button" id="submitBooking" class="btn-wa-book">
+        <button type="button" id="submitBooking" class="btn-confirm">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <span data-i18n="btnConfirm">Confirm Appointment on WhatsApp</span>
+          <span data-i18n="btnConfirm">Confirm on WhatsApp</span>
         </button>
       </div>
     </section>
 
+    <!-- Verified Reviews & Location -->
     <section class="section">
-      <div class="split-grid">
-        <div class="card-panel">
-          <div class="panel-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span data-i18n="locTitle">Location & Visiting Hours</span>
-          </div>
-          <div class="loc-detail">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <div class="footer-grid">
+        <div>
+          <h2 class="sec-title" style="font-size:24px;" data-i18n="revTitle">Client Reviews</h2>
+          <div id="reviewsList"></div>
+        </div>
+        <div>
+          <h2 class="sec-title" style="font-size:24px;" data-i18n="locTitle">Visit Us</h2>
+          <div class="visit-row">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span id="addrLine"></span>
           </div>
-          <div class="loc-detail">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div class="visit-row">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <span id="hoursLine"></span>
           </div>
-          <a id="mapsBtn" href="#" target="_blank" rel="noopener" class="map-cta">
-            <span data-i18n="openMap">Get Directions on Google Maps</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          <a id="mapsBtn" href="#" target="_blank" rel="noopener" class="btn-dir">
+            <span data-i18n="openMap">Open in Google Maps</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
           </a>
-        </div>
-
-        <div class="card-panel">
-          <div class="panel-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#f59e0b;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span data-i18n="revTitle">Verified Google Reviews</span>
-          </div>
-          <div id="reviewsList" style="display:grid; gap:10px;"></div>
         </div>
       </div>
     </section>
@@ -696,16 +817,23 @@
 
   <footer id="footerLine"></footer>
 
-  <div class="dock">
-    <a id="stickyCall" href="#" class="dock-call">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      <span data-i18n="callNow">Call Now</span>
-    </a>
-    <a href="#booking" class="dock-wa">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span data-i18n="bookSticky">Book on WhatsApp</span>
-    </a>
+  <div class="action-dock">
+    <div class="action-dock-inner">
+      <a id="stickyCall" href="#" class="dock-call">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-i18n="callNow">Call Now</span>
+      </a>
+      <a href="#booking" class="dock-book">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span data-i18n="bookSticky">Book on WhatsApp</span>
+      </a>
+    </div>
   </div>
+
+  <!-- Lenis + GSAP ScrollTrigger -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 
   <script>
     /* === BIZ_CONFIG_START === */
@@ -714,6 +842,10 @@
   "niche": "IELTS Coaching Center (Mohammadpur)",
   "isPreviewDemo": true,
   "defaultLang": "bn",
+  "world": "academia",
+  "ctaEn": "Book Free Assessment",
+  "ctaBn": "ফ্রি অ্যাসেসমেন্ট বুক করুন",
+  "heroImage": "assets/hero.jpg",
   "theme": "navy",
   "name": "The Best IELTS — Mohammadpur",
   "mark": "BI",
@@ -789,68 +921,68 @@
 };
     /* === BIZ_CONFIG_END === */
 
-    const THEMES = {
-      teal:     { accent: "#0d6e6e", a2: "#084c4c", soft: "#e6f5f4", glow: "rgba(13,110,110,0.18)" },
-      navy:     { accent: "#1e40af", a2: "#172554", soft: "#eff6ff", glow: "rgba(30,64,175,0.18)" },
-      emerald:  { accent: "#047857", a2: "#064e3b", soft: "#ecfdf5", glow: "rgba(4,120,87,0.18)" },
-      burgundy: { accent: "#9f1239", a2: "#500724", soft: "#fff1f2", glow: "rgba(159,18,57,0.18)" }
-    };
-
     const SLOTS = {
-      en: ["Today · Morning", "Today · Evening", "Tomorrow · Morning", "Tomorrow · Evening", "This Weekend"],
+      en: ["Today · Morning", "Today · Evening", "Tomorrow · Morning", "Tomorrow · Evening", "Weekend"],
       bn: ["আজ · সকাল", "আজ · বিকাল/সন্ধ্যা", "আগামীকাল · সকাল", "আগামীকাল · বিকাল/সন্ধ্যা", "শুক্র/শনিবার"]
     };
+
+    const BAND_GOALS = [
+      { score: "Band 6.5", svcIdx: 2, en: "Recommended: Foundation + Regular IELTS Batch — builds strong grammar & speaking fluency.", bn: "সাজেস্টেড: ফাউন্ডেশন ও রেগুলার IELTS ব্যাচ — বেসিক থেকে আত্মবিশ্বাস তৈরির জন্য সেরা।" },
+      { score: "Band 7.0", svcIdx: 0, en: "Recommended: Regular IELTS Complete Course — all 4 modules with weekly mentor feedback.", bn: "সাজেস্টেড: রেগুলার IELTS কমপ্লিট কোর্স — ৪টি মডিউল ও সাপ্তাহিক মেন্টর ফিডব্যাক।" },
+      { score: "Band 7.5+", svcIdx: 1, en: "Recommended: IELTS Crash Batch + Mock Tests — sharpens timing, writing task 2 & speaking.", bn: "সাজেস্টেড: IELTS ক্র্যাশ ব্যাচ + মক টেস্ট — দ্রুত স্কোর বুস্ট ও রাইটিং-স্পিকিং প্র্যাকটিস।" },
+      { score: "Mock Only", svcIdx: 3, en: "Recommended: Full-Length Real Exam Mock Test with detailed band evaluation.", bn: "সাজেস্টেড: ফুল-লেংথ IELTS মক টেস্ট — পরীক্ষার পরিবেশে রিয়েল ব্যান্ড স্কোর মূল্যায়ন।" }
+    ];
 
     const DICT = {
       en: {
         bookNow: "Book Appointment", directions: "Google Maps",
-        kickerServices: "OUR SERVICES", servicesTitle: "Select a Service to Reserve", tapSelect: "Tap card to select",
-        kickerBook: "INSTANT RESERVATION", bookHeading: "Reserve Your Slot", noWait: "20-Sec Booking",
+        bandTitle: "What is your target IELTS band?",
+        servicesTitle: "Signature Services",
+        servicesLead: "Tap any service below to select it for your direct WhatsApp booking.",
+        bookHeading: "Reserve Your Visit",
+        bookSub: "Pick your preferred time — opens directly in WhatsApp with no waiting.",
         lblService: "Selected Service", lblSlot: "Preferred Day & Time",
         lblName: "Your Full Name *", lblPhone: "Mobile Number *",
-        btnConfirm: "Confirm Booking on WhatsApp",
-        locTitle: "Location & Hours", openMap: "Get Directions on Google Maps",
-        revTitle: "Verified Google Reviews", callNow: "Call Now", bookSticky: "Book on WhatsApp",
-        m1: "Google Rating", m2: "Visiting Hours", m3: "Location", gVer: "Verified on Google"
+        btnConfirm: "Confirm on WhatsApp",
+        revTitle: "Verified Google Reviews", locTitle: "Location & Hours",
+        openMap: "Get Directions on Google Maps", callNow: "Call Now", bookSticky: "Book on WhatsApp"
       },
       bn: {
         bookNow: "অ্যাপয়েন্টমেন্ট নিন", directions: "গুগল ম্যাপ",
-        kickerServices: "আমাদের সেবাসমূহ", servicesTitle: "পছন্দের সার্ভিস সিলেক্ট করুন", tapSelect: "ট্যাপ করে বাছুন",
-        kickerBook: "সরাসরি সিরিয়াল", bookHeading: "২০ সেকেন্ডে বুকিং দিন", noWait: "অপেক্ষা নেই",
+        bandTitle: "আপনার টার্গেট IELTS ব্যান্ড স্কোর কত?",
+        servicesTitle: "আমাদের সেবাসমূহ",
+        servicesLead: "যেকোনো সার্ভিসে ট্যাপ করে সরাসরি WhatsApp-এ আপনার সিরিয়াল কনফার্ম করুন।",
+        bookHeading: "২০ সেকেন্ডে বুকিং দিন",
+        bookSub: "পছন্দের সময় বেছে নিন — কোনো অপেক্ষা ছাড়াই সরাসরি WhatsApp-এ কনফার্ম হবে।",
         lblService: "নির্বাচিত সার্ভিস", lblSlot: "পছন্দের সময় বেছে নিন",
         lblName: "আপনার নাম *", lblPhone: "মোবাইল নম্বর *",
         btnConfirm: "WhatsApp-এ বুকিং কনফার্ম করুন",
-        locTitle: "ঠিকানা ও সময়সূচী", openMap: "গুগল ম্যাপে লোকেশন দেখুন",
-        revTitle: "ভেরিফায়েড গুগল রিভিউ", callNow: "কল করুন", bookSticky: "বুকিং দিন",
-        m1: "গুগল রেটিং", m2: "খোলা থাকে", m3: "লোকেশন", gVer: "Google ভেরিফায়েড"
+        revTitle: "গুগল ভেরিফায়েড রিভিউ", locTitle: "ঠিকানা ও সময়সূচী",
+        openMap: "গুগল ম্যাপে লোকেশন দেখুন", callNow: "কল করুন", bookSticky: "বুকিং দিন"
       }
     };
-
-    const SVC_ICONS = [
-      `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
-      `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-      `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-      `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`
-    ];
 
     let lang = BIZ_CONFIG.defaultLang || "bn";
     let selectedSvcIdx = 0;
     let selectedSlotIdx = 1;
+    let selectedBandIdx = 1;
 
     function cleanLabel(s) {
       return String(s || "").replace(/^[★⏱📍⭐\s]+/u, "").trim();
     }
 
-    function render() {
-      const t = THEMES[BIZ_CONFIG.theme] || THEMES.teal;
-      document.documentElement.style.setProperty("--accent", t.accent);
-      document.documentElement.style.setProperty("--accent-2", t.a2);
-      document.documentElement.style.setProperty("--accent-soft", t.soft);
-      document.documentElement.style.setProperty("--accent-glow", t.glow);
+    function applyWorld() {
+      const w = BIZ_CONFIG.world || "sanctuary";
+      document.body.classList.remove("world-sanctuary", "world-atelier", "world-kinetic", "world-academia", "world-clinical-navy");
+      document.body.classList.add(`world-${w}`);
+    }
 
+    function render() {
+      applyWorld();
       const d = DICT[lang];
       document.body.classList.toggle("lang-bn", lang === "bn");
       document.title = `${BIZ_CONFIG.name} — ${lang === "bn" ? BIZ_CONFIG.subBn : BIZ_CONFIG.subEn}`;
+
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.querySelectorAll("[data-i18n]").forEach(el => {
         if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n];
@@ -858,19 +990,22 @@
 
       document.getElementById("brandMark").textContent = BIZ_CONFIG.mark;
       document.getElementById("brandName").textContent = BIZ_CONFIG.name;
-      document.getElementById("brandSub").textContent = lang === "bn" ? BIZ_CONFIG.subBn : BIZ_CONFIG.subEn;
+      document.getElementById("heroPhoto").src = BIZ_CONFIG.heroImage || "assets/hero.jpg";
       document.getElementById("heroBadge").textContent = cleanLabel(lang === "bn" ? BIZ_CONFIG.badgeBn : BIZ_CONFIG.badgeEn);
       document.getElementById("heroTitle").textContent = lang === "bn" ? BIZ_CONFIG.heroTitleBn : BIZ_CONFIG.heroTitleEn;
       document.getElementById("heroDesc").textContent = lang === "bn" ? BIZ_CONFIG.heroDescBn : BIZ_CONFIG.heroDescEn;
+      const customCta = lang === "bn" ? BIZ_CONFIG.ctaBn : BIZ_CONFIG.ctaEn;
+      if (customCta) {
+        document.querySelectorAll('[data-i18n="bookNow"]').forEach(el => { el.textContent = customCta; });
+      }
 
-      const rawStats = lang === "bn" ? BIZ_CONFIG.statsBn : BIZ_CONFIG.statsEn;
-      const lbls = [d.m1, d.m2, d.m3];
-      document.getElementById("heroMetrics").innerHTML = (rawStats || []).slice(0, 3).map((val, i) => `
-        <div class="h-metric">
-          <div class="h-metric-val">${cleanLabel(val)}</div>
-          <div class="h-metric-lbl">${lbls[i] || ""}</div>
-        </div>
-      `).join("");
+      const tickerItems = (lang === "bn" ? BIZ_CONFIG.statsBn : BIZ_CONFIG.statsEn) || [];
+      const extra = lang === "bn" ? [BIZ_CONFIG.subBn, "WhatsApp-এ দ্রুত বুকিং"] : [BIZ_CONFIG.subEn, "Instant WhatsApp Booking"];
+      const allTicker = [...tickerItems.map(cleanLabel), ...extra];
+      const rep = [...allTicker, ...allTicker, ...allTicker, ...allTicker];
+      document.getElementById("ribbonTrack").innerHTML = rep
+        .map(item => `<span class="ribbon-item">${item}<span class="ribbon-dot"></span></span>`)
+        .join("");
 
       document.getElementById("mapsHeroBtn").href = BIZ_CONFIG.mapsUrl;
       document.getElementById("mapsBtn").href = BIZ_CONFIG.mapsUrl;
@@ -878,15 +1013,50 @@
       document.getElementById("addrLine").textContent = lang === "bn" ? BIZ_CONFIG.addressBn : BIZ_CONFIG.addressEn;
       document.getElementById("hoursLine").textContent = lang === "bn" ? BIZ_CONFIG.hoursBn : BIZ_CONFIG.hoursEn;
 
+      // Academia interactive band score widget
+      const bandSec = document.getElementById("bandSection");
+      if (BIZ_CONFIG.world === "academia") {
+        bandSec.style.display = "block";
+        document.getElementById("bandPills").innerHTML = BAND_GOALS.map((g, i) => `
+          <button type="button" class="band-pill ${i === selectedBandIdx ? "active" : ""}" data-band-idx="${i}">${g.score}</button>
+        `).join("");
+        const g = BAND_GOALS[selectedBandIdx];
+        document.getElementById("bandRec").innerHTML = `<strong>${g.score}:</strong> ${lang === "bn" ? g.bn : g.en}`;
+        document.querySelectorAll("[data-band-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedBandIdx = Number(btn.dataset.bandIdx);
+            selectedSvcIdx = BAND_GOALS[selectedBandIdx].svcIdx;
+            render();
+          });
+        });
+      } else {
+        bandSec.style.display = "none";
+      }
+
+      // Optional feature photo split (e.g. Salon Bridal Atelier)
+      const featBox = document.getElementById("atelierFeature");
+      if (BIZ_CONFIG.featureImage) {
+        featBox.style.display = "grid";
+        document.getElementById("featureImg").src = BIZ_CONFIG.featureImage;
+        document.getElementById("featureTitle").textContent = lang === "bn" ? BIZ_CONFIG.featureTitleBn : BIZ_CONFIG.featureTitleEn;
+        document.getElementById("featureDesc").textContent = lang === "bn" ? BIZ_CONFIG.featureDescBn : BIZ_CONFIG.featureDescEn;
+      } else {
+        featBox.style.display = "none";
+      }
+
       const svcs = BIZ_CONFIG.services || [];
-      document.getElementById("servicesGrid").innerHTML = svcs.map((s, idx) => `
-        <button type="button" class="svc-card ${idx === selectedSvcIdx ? "selected" : ""}" data-svc-idx="${idx}">
-          <div class="svc-icon">${SVC_ICONS[idx % SVC_ICONS.length]}</div>
-          <div class="svc-body">
-            <div class="svc-name">${lang === "bn" ? s.nameBn : s.nameEn}</div>
-            <div class="svc-desc">${lang === "bn" ? s.descBn : s.descEn}</div>
+      document.getElementById("servicesMenu").innerHTML = svcs.map((s, idx) => `
+        <button type="button" class="menu-row ${idx === selectedSvcIdx ? "selected" : ""}" data-svc-idx="${idx}">
+          <div class="menu-row-left">
+            <span class="radio-dot">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <div class="menu-name">${lang === "bn" ? s.nameBn : s.nameEn}</div>
+              <div class="menu-desc">${lang === "bn" ? s.descBn : s.descEn}</div>
+            </div>
           </div>
-          <span class="svc-tag">${s.price}</span>
+          <span class="menu-pill">${s.price}</span>
         </button>
       `).join("");
 
@@ -898,8 +1068,7 @@
         });
       });
 
-      const selectEl = document.getElementById("bService");
-      selectEl.innerHTML = svcs.map((s, i) =>
+      document.getElementById("bService").innerHTML = svcs.map((s, i) =>
         `<option value="${i}" ${i === selectedSvcIdx ? "selected" : ""}>${lang === "bn" ? s.nameBn : s.nameEn}</option>`
       ).join("");
 
@@ -908,20 +1077,13 @@
         <button type="button" class="slot-pill ${i === selectedSlotIdx ? "active" : ""}" data-slot-idx="${i}">${slot}</button>
       `).join("");
       document.querySelectorAll("[data-slot-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedSlotIdx = Number(btn.dataset.slotIdx);
-          render();
-        });
+        btn.addEventListener("click", () => { selectedSlotIdx = Number(btn.dataset.slotIdx); render(); });
       });
 
       document.getElementById("reviewsList").innerHTML = (BIZ_CONFIG.reviews || []).map(r => `
-        <div class="review-item">
-          <div class="rev-stars">★★★★★</div>
-          <div>"${lang === "bn" ? r.textBn : r.textEn}"</div>
-          <div class="rev-author">
-            <span>— ${r.author}</span>
-            <span class="g-verified">✓ ${d.gVer}</span>
-          </div>
+        <div class="quote-block">
+          <div class="quote-text">"${lang === "bn" ? r.textBn : r.textEn}"</div>
+          <div class="quote-by">— ${r.author} · ★★★★★ Google</div>
         </div>
       `).join("");
 
@@ -935,13 +1097,8 @@
       document.getElementById("footerLine").textContent = `© ${new Date().getFullYear()} ${BIZ_CONFIG.name} · Crafted by ${BIZ_CONFIG.agencyName}`;
     }
 
-    document.getElementById("bService").addEventListener("change", e => {
-      selectedSvcIdx = Number(e.target.value);
-      render();
-    });
-
+    document.getElementById("bService").addEventListener("change", e => { selectedSvcIdx = Number(e.target.value); render(); });
     document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
-
     document.getElementById("submitBooking").addEventListener("click", () => {
       const name = document.getElementById("bName").value.trim();
       const phone = document.getElementById("bPhone").value.trim();
@@ -953,7 +1110,7 @@
         return;
       }
       const txt = [
-        `*NEW APPOINTMENT — ${BIZ_CONFIG.name}*`,
+        `*NEW BOOKING — ${BIZ_CONFIG.name}*`,
         `Service: ${serviceName}`,
         `Preferred Slot: ${slot}`,
         `Name: ${name}`,
@@ -963,6 +1120,53 @@
     });
 
     render();
+
+    // Authored Hero Moment + Lenis Inertia Scroll + GSAP ScrollTrigger
+    window.addEventListener("load", () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (typeof window.gsap === "undefined") return;
+      if (typeof window.ScrollTrigger !== "undefined") window.gsap.registerPlugin(window.ScrollTrigger);
+
+      if (typeof window.Lenis !== "undefined") {
+        const lenis = new window.Lenis({
+          duration: 1.15,
+          easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+        if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
+        window.gsap.ticker.add(time => lenis.raf(time * 1000));
+        window.gsap.ticker.lagSmoothing(0);
+      }
+
+      // One authored hero reveal (clip-path + subtle scale ease-out)
+      window.gsap.from("#heroPhoto", { scale: 1.1, duration: 1.4, ease: "power3.out" });
+      window.gsap.from(".hero-inner > *", {
+        y: 26,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "transform,opacity"
+      });
+
+      if (window.ScrollTrigger) {
+        window.gsap.to("#heroPhoto", {
+          yPercent: 10,
+          ease: "none",
+          scrollTrigger: { trigger: ".hero-stage", start: "top top", end: "bottom top", scrub: true }
+        });
+
+        window.gsap.from(".menu-row", {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: "#servicesMenu", start: "top 86%", once: true }
+        });
+      }
+    });
   </script>
 </body>
 </html>

@@ -3,443 +3,483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Shop Demo — Fast WhatsApp Order Store</title>
-  <meta name="description" content="Fast mobile-first online catalog with one-click WhatsApp Cash on Delivery ordering across Bangladesh." />
+  <title>Editorial Online Store</title>
+  <meta name="description" content="Curated online storefront with instant WhatsApp ordering across Bangladesh." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --surface-soft: #f4f0e8;
-      --text: #18181b;
-      --muted: #5b5954;
-      --border: #e7e1d6;
-      --accent: #0f5132;
-      --accent-dark: #0a3622;
-      --accent-soft: #e7f3ec;
-      --gold: #b8860b;
-      --danger: #dc2626;
-      --wa: #16a34a;
-      --wa-dark: #15803d;
-      --radius: 16px;
-      --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.05);
-      --shadow-md: 0 12px 32px rgba(24, 24, 27, 0.10);
+      --bg: #f4f1ea;
+      --bg-elev: #ffffff;
+      --bg-subtle: #ebe6dc;
+      --ink: #121212;
+      --muted: #625d54;
+      --hairline: rgba(18, 18, 18, 0.12);
+      --accent: #0f4c3a;
+      --accent-ink: #ffffff;
+      --badge-bg: #121212;
+      --badge-ink: #f4f1ea;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --danger: #b91c1c;
+    }
+
+    /* Dark luxury editorial mode for watches, streetwear & black-gold brands */
+    body.mode-dark {
+      --bg: #0c0c0e;
+      --bg-elev: #141417;
+      --bg-subtle: #1c1c21;
+      --ink: #f4f1ea;
+      --muted: #9a958b;
+      --hairline: rgba(244, 241, 234, 0.13);
+      --accent: #d4af37;
+      --accent-ink: #0c0c0e;
+      --badge-bg: #f4f1ea;
+      --badge-ink: #0c0c0e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html, body { overflow-x: hidden; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', 'Hind Siliguri', -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.5;
-      padding-bottom: 92px;
+      padding-bottom: 88px;
       -webkit-font-smoothing: antialiased;
     }
-    body.lang-bn {
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-    }
-
+    body.lang-bn { font-family: 'Hind Siliguri', 'Inter', sans-serif; }
     img { display: block; max-width: 100%; }
-    button, input, textarea, select { font: inherit; color: inherit; }
+    button, input, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
 
-    /* Preview Banner */
-    .preview-ribbon {
-      background: #111827;
-      color: #f9fafb;
-      font-size: 12px;
-      padding: 8px 14px;
+    /* Minimal Preview Strip */
+    .preview-strip {
+      background: #121212;
+      color: #e5e2dc;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .preview-ribbon strong { color: #fbbf24; }
-    .preview-ribbon a {
-      background: #fbbf24;
-      color: #111827;
-      text-decoration: none;
+    body.mode-dark .preview-strip { background: #1a1a1f; }
+    .preview-strip strong { color: #e7c667; font-weight: 700; }
+    .preview-strip a {
+      background: #e7c667;
+      color: #111;
       font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
+      padding: 2px 10px;
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
 
-    /* Announcement Bar */
-    .announce-bar {
-      background: var(--accent);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 500;
-      text-align: center;
-      padding: 8px 12px;
-      letter-spacing: 0.01em;
-    }
-
-    /* Sticky Header */
-    .header {
+    /* Editorial Sticky Topbar (No Bulky Pills — Sharp Hairline Luxury) */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(250, 248, 245, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
     }
-    .header-inner {
-      max-width: 1120px;
+    .topbar-inner {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
+    .brand-link {
       display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: var(--text);
       min-width: 0;
     }
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
+    .brand-monogram {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--ink);
       display: grid;
       place-items: center;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
-      font-size: 18px;
+      font-size: 15px;
+      letter-spacing: 0.05em;
       flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
     }
-    .brand-text { min-width: 0; }
     .brand-name {
-      font-weight: 800;
-      font-size: 16px;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--muted);
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      line-height: 1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .header-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       flex-shrink: 0;
     }
-    .lang-toggle {
+    .lang-switch {
       display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
+      border: 1px solid var(--hairline);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
     }
     .lang-btn {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
+      padding: 5px 9px;
       color: var(--muted);
-      transition: all 0.18s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
+      background: var(--ink);
+      color: var(--bg);
     }
-
-    .bag-btn {
-      position: relative;
+    .bag-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border: 1px solid var(--ink);
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .bag-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .bag-trigger:hover { background: var(--ink); color: var(--bg); }
     .bag-count {
-      background: var(--accent);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      min-width: 20px;
-      height: 20px;
-      border-radius: 999px;
-      display: inline-grid;
-      place-items: center;
-      padding: 0 5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Container */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Hero */
+    /* Full-Bleed Asymmetric Editorial Hero (Zero AI Rounded Box!) */
     .hero {
-      padding: 22px 0 18px;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--hairline);
     }
-    .hero-card {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 26px 22px;
+    @media (min-width: 820px) {
+      .hero {
+        grid-template-columns: 1.05fr 0.95fr;
+        min-height: 600px;
+      }
+    }
+
+    .hero-visual {
       position: relative;
       overflow: hidden;
-      box-shadow: var(--shadow-md);
+      background: var(--bg-subtle);
+      aspect-ratio: 4 / 3.5;
     }
-    .hero-card::after {
-      content: "";
+    @media (min-width: 820px) {
+      .hero-visual { aspect-ratio: auto; order: 2; border-left: 1px solid var(--hairline); }
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .hero-visual-caption {
       position: absolute;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
-      right: -70px;
-      top: -90px;
-      pointer-events: none;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(12, 12, 14, 0.72);
+      backdrop-filter: blur(8px);
+      color: #f4f1ea;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,0.16);
     }
-    .hero-pill {
+
+    .hero-copy {
+      padding: 26px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .hero-copy { padding: 48px 42px; order: 1; }
+    }
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
+      gap: 8px;
+      font-size: 11px;
       font-weight: 600;
-      margin-bottom: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
+    .hero-eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .hero-title-mask { overflow: hidden; }
     .hero h1 {
-      font-family: 'Playfair Display', 'Hind Siliguri', serif;
-      font-size: clamp(24px, 4.5vw, 38px);
-      line-height: 1.18;
-      margin-bottom: 10px;
-      max-width: 640px;
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      font-size: clamp(32px, 6.2vw, 58px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
     }
-    .hero p {
-      font-size: 14.5px;
-      opacity: 0.92;
-      max-width: 560px;
-      margin-bottom: 18px;
+    body.lang-bn .hero h1 {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-weight: 700;
+      font-size: clamp(27px, 5.4vw, 48px);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
     }
+    .hero-desc {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.6;
+    }
+
     .hero-actions {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-top: 4px;
     }
-    .btn-hero-primary {
-      background: #fff;
-      color: var(--accent-dark);
-      font-weight: 800;
-      font-size: 14px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-      transition: transform 0.15s ease;
-    }
-    .btn-hero-primary:hover { transform: translateY(-1px); }
-    .btn-hero-ghost {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255,255,255,0.18);
-    }
-    .trust-item {
-      font-size: 12px;
+    .btn-editorial {
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
       font-weight: 600;
-      display: flex;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      opacity: 0.95;
+      gap: 9px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .btn-editorial:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-outline {
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* Infinite Editorial Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg-elev);
+      padding: 11px 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 36px;
+      will-change: transform;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-item {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    /* Section Header & Category Filter */
-    .catalog-head {
+    /* Catalog Section */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .catalog-header {
+      padding: 34px 0 18px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 12px 0 16px;
+      gap: 14px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 22px;
     }
-    .catalog-head h2 {
-      font-size: 20px;
-      font-weight: 800;
-    }
-    .cat-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .cat-pills::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
+    .catalog-kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
-      white-space: nowrap;
-      transition: all 0.16s ease;
+      margin-bottom: 4px;
     }
-    .cat-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .catalog-header h2 {
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      font-size: clamp(26px, 4.5vw, 38px);
+      font-weight: 600;
+      line-height: 1.05;
     }
 
-    /* Product Grid */
+    .filter-tabs {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .filter-tab {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .filter-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Architectural Product Grid */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
-    @media (min-width: 760px) {
+    @media (min-width: 780px) {
       .product-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
+        gap: 26px;
       }
     }
 
     .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      transition: border-color 0.28s ease;
     }
-    .product-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
+    .product-card:hover { border-color: var(--ink); }
 
     .product-media {
       position: relative;
-      aspect-ratio: 1 / 1;
-      background: var(--surface-soft);
+      aspect-ratio: 1 / 1.06;
       overflow: hidden;
+      background: var(--bg-subtle);
     }
     .product-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .product-card:hover .product-media img { transform: scale(1.04); }
-    .discount-badge {
+    .product-card:hover .product-media img { transform: scale(1.06); }
+
+    .prod-index {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: var(--danger);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 8px;
-      letter-spacing: 0.02em;
-    }
-    .tag-badge {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(24, 24, 27, 0.78);
-      backdrop-filter: blur(6px);
-      color: #fff;
       font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 7px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+    .prod-discount {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 7px;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+    }
+    .prod-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(12, 12, 14, 0.78);
+      backdrop-filter: blur(6px);
+      color: #f4f1ea;
+      font-size: 10px;
       font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       padding: 3px 8px;
-      border-radius: 6px;
     }
 
     .product-body {
-      padding: 12px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      flex: 1;
       gap: 8px;
+      flex: 1;
     }
     .product-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--ink);
     }
     .product-desc {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-    }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-      margin-top: auto;
-    }
-    .price-now {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .price-old {
-      font-size: 12.5px;
-      color: #9ca3af;
-      text-decoration: line-through;
     }
 
     .variant-row {
@@ -448,158 +488,170 @@
       gap: 5px;
     }
     .variant-btn {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border: 1px solid var(--hairline);
       color: var(--muted);
-      transition: all 0.14s ease;
+      transition: all 0.16s ease;
     }
     .variant-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent-dark);
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .price-now {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .price-old {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
     }
 
     .card-actions {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 6px;
-      margin-top: 4px;
+      padding-top: 4px;
     }
-    .btn-order-now {
+    .btn-order {
       background: var(--accent);
-      color: #fff;
-      font-size: 12.5px;
+      color: var(--accent-ink);
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 10px;
-      transition: background 0.16s ease;
-      text-align: center;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 8px;
+      transition: opacity 0.18s ease;
     }
-    .btn-order-now:hover { background: var(--accent-dark); }
-    .btn-add-bag {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 12.5px;
+    .btn-order:hover { opacity: 0.88; }
+    .btn-bag {
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 9px 11px;
-      border-radius: 10px;
-      transition: all 0.16s ease;
+      padding: 10px 10px;
+      transition: border-color 0.18s ease;
     }
-    .btn-add-bag:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-bag:hover { border-color: var(--ink); }
 
-    /* Delivery & Trust Box */
-    .info-section {
-      margin-top: 28px;
+    /* Editorial Trust & Process Strip */
+    .story-grid {
+      margin-top: 42px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
     }
     @media (min-width: 760px) {
-      .info-section { grid-template-columns: 1fr 1fr; }
+      .story-grid { grid-template-columns: repeat(3, 1fr); }
     }
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
+    .story-cell {
+      padding: 22px 16px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .info-card h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    @media (min-width: 760px) {
+      .story-cell { border-bottom: none; border-right: 1px solid var(--hairline); padding: 28px 22px; }
+      .story-cell:last-child { border-right: none; }
     }
-    .info-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 13.5px;
-      color: var(--muted);
+    .story-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
     }
-    .info-list li strong { color: var(--text); }
+    .story-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
+    .story-text { font-size: 12.5px; color: var(--muted); }
 
     /* Reviews */
+    .reviews-section { padding: 36px 0 18px; }
     .reviews-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 16px;
     }
-    @media (min-width: 760px) {
-      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    @media (min-width: 760px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
     .review-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
+      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      padding: 18px;
       font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .stars { color: #f59e0b; font-size: 13px; margin-bottom: 6px; letter-spacing: 1px; }
-    .review-author { margin-top: 8px; font-weight: 700; font-size: 12px; color: var(--muted); }
+    .review-stars { color: var(--accent); font-size: 12px; letter-spacing: 3px; }
+    .review-author { font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 
-    /* Footer */
     .footer {
-      margin-top: 32px;
-      padding: 22px 16px;
-      border-top: 1px solid var(--border);
+      margin-top: 28px;
+      padding: 24px 18px;
+      border-top: 1px solid var(--hairline);
       text-align: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
-    .footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .footer a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Floating Bottom Cart Bar */
+    /* Floating Minimal Checkout Bar */
     .floating-cart {
       position: fixed;
       left: 50%;
       bottom: 16px;
       transform: translateX(-50%) translateY(120px);
       width: calc(100% - 28px);
-      max-width: 540px;
-      background: #18181b;
-      color: #fff;
-      border-radius: 16px;
+      max-width: 520px;
+      background: var(--ink);
+      color: var(--bg);
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.28);
-      z-index: 45;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 46;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .floating-cart.visible { transform: translateX(-50%) translateY(0); }
-    .fc-meta { font-size: 12px; color: #d4d4d8; }
-    .fc-total { font-size: 16px; font-weight: 800; color: #fff; }
+    .fc-meta { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
+    .fc-total { font-size: 16.5px; font-weight: 700; }
     .fc-cta {
       background: var(--wa);
       color: #fff;
-      font-weight: 800;
-      font-size: 13.5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       padding: 10px 16px;
-      border-radius: 11px;
       white-space: nowrap;
     }
 
-    /* Checkout Drawer / Modal */
+    /* Checkout Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(4px);
+      background: rgba(8, 8, 10, 0.62);
+      backdrop-filter: blur(5px);
       z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.25s ease;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
@@ -608,47 +660,49 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      max-width: 470px;
+      max-width: 460px;
       max-height: 92vh;
-      background: var(--surface);
-      border-radius: 22px 22px 0 0;
+      background: var(--bg);
+      color: var(--ink);
+      border-top: 1px solid var(--hairline);
       z-index: 65;
       display: flex;
       flex-direction: column;
       transform: translateY(105%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 -10px 40px rgba(0,0,0,0.22);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @media (min-width: 640px) {
       .drawer {
         top: 0;
         max-height: 100vh;
-        border-radius: 22px 0 0 22px;
+        border-top: none;
+        border-left: 1px solid var(--hairline);
         transform: translateX(105%);
       }
       .drawer.open { transform: translateX(0); }
     }
     .drawer.open { transform: translateY(0); }
-    @media (min-width: 640px) {
-      .drawer.open { transform: translateX(0); }
-    }
+    @media (min-width: 640px) { .drawer.open { transform: translateX(0); } }
 
     .drawer-head {
       padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .drawer-head h3 { font-size: 17px; font-weight: 800; }
+    .drawer-head h3 {
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
     .close-btn {
       width: 34px;
       height: 34px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      font-size: 18px;
+      border: 1px solid var(--hairline);
       display: grid;
       place-items: center;
+      font-size: 16px;
     }
 
     .drawer-body {
@@ -656,108 +710,78 @@
       overflow-y: auto;
       flex: 1;
       display: grid;
-      gap: 16px;
+      gap: 15px;
     }
-
-    .cart-empty {
-      text-align: center;
-      padding: 28px 12px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .cart-empty { text-align: center; padding: 26px 12px; color: var(--muted); font-size: 13.5px; }
     .cart-item {
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
+      border: 1px solid var(--hairline);
+      background: var(--bg-elev);
     }
-    .cart-thumb {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: var(--surface-soft);
-      flex-shrink: 0;
-    }
+    .cart-thumb { width: 54px; height: 54px; object-fit: cover; flex-shrink: 0; }
     .cart-info { flex: 1; min-width: 0; }
-    .cart-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .cart-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
     .cart-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .qty-box {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
+      border: 1px solid var(--hairline);
       padding: 3px 6px;
     }
-    .qty-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 14px;
-      background: var(--surface-soft);
-    }
+    .qty-btn { width: 22px; height: 22px; font-weight: 700; }
 
-    .form-group { display: grid; gap: 6px; }
-    .form-label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .form-group { display: grid; gap: 5px; }
+    .form-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
     .form-input {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      font-size: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-size: 13.5px;
       outline: none;
     }
-    .form-input:focus { border-color: var(--accent); background: #fff; }
+    .form-input:focus { border-color: var(--ink); }
 
-    .zone-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .zone-option {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-elev);
       padding: 10px;
       text-align: left;
-      background: var(--bg);
-      transition: all 0.15s ease;
+      transition: border-color 0.16s ease;
     }
     .zone-option.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      border-color: var(--ink);
+      background: var(--bg-subtle);
     }
-    .zone-title { font-size: 12.5px; font-weight: 700; display: block; }
-    .zone-price { font-size: 12px; color: var(--accent); font-weight: 800; }
+    .zone-title { font-size: 12px; font-weight: 700; display: block; }
+    .zone-price { font-size: 11.5px; color: var(--accent); font-weight: 700; }
 
     .summary-box {
-      background: var(--surface-soft);
-      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-elev);
       padding: 13px 14px;
       display: grid;
       gap: 6px;
-      font-size: 13.5px;
+      font-size: 13px;
     }
     .summary-row { display: flex; justify-content: space-between; }
     .summary-row.total {
-      border-top: 1px dashed #cfc7b8;
+      border-top: 1px solid var(--hairline);
       padding-top: 8px;
       margin-top: 4px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--accent-dark);
+      font-size: 15.5px;
+      font-weight: 700;
     }
 
     .drawer-foot {
       padding: 14px 18px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
+      border-top: 1px solid var(--hairline);
       display: grid;
       gap: 8px;
     }
@@ -765,161 +789,164 @@
       width: 100%;
       background: var(--wa);
       color: #fff;
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       padding: 13px 16px;
-      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+      gap: 9px;
     }
-    .btn-wa-submit:hover { background: var(--wa-dark); }
+    .btn-wa-submit:hover { background: var(--wa-hover); }
     .btn-copy-order {
       width: 100%;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       padding: 10px 14px;
-      border-radius: 11px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
-      background: #18181b;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 16px;
+      font-size: 12.5px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       z-index: 80;
       transition: all 0.22s ease;
-      box-shadow: var(--shadow-md);
       white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 480px) {
-      .trust-strip { grid-template-columns: 1fr; gap: 6px; }
-      .hero-card { padding: 20px 16px; }
-      .product-title { font-size: 13.5px; }
-      .price-now { font-size: 15.5px; }
+    @media (max-width: 460px) {
+      .brand-name { font-size: 17px; }
+      .product-title { font-size: 13px; }
+      .card-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Preview Ribbon (hidden automatically when isPreviewDemo is false) -->
-  <div id="previewRibbon" class="preview-ribbon" style="display:none;">
+  <div id="previewRibbon" class="preview-strip" style="display:none;">
     <span id="previewText"></span>
-    <a id="previewCta" href="#" target="_blank" rel="noopener">Get This Live (৳0/mo Hosting)</a>
+    <a id="previewCta" href="#" target="_blank" rel="noopener">Launch Yours (৳0/mo)</a>
   </div>
 
-  <!-- Top Announcement -->
-  <div id="announceBar" class="announce-bar"></div>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
-      <a href="#" class="brand">
-        <div id="brandMark" class="brand-mark">S</div>
-        <div class="brand-text">
-          <div id="brandName" class="brand-name">Shop Name</div>
-          <div id="brandSub" class="brand-sub">Official Store</div>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand-link">
+        <div id="brandMark" class="brand-monogram">S</div>
+        <div id="brandName" class="brand-name">Shop Name</div>
       </a>
 
-      <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language">
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="bn">বাংলা</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-        <button type="button" id="headerBagBtn" class="bag-btn">
+        <button type="button" id="headerBagBtn" class="bag-trigger">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span data-i18n="bag">Bag</span>
-          <span id="headerBagCount" class="bag-count">0</span>
+          (<span id="headerBagCount" class="bag-count">0</span>)
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-card">
-        <div id="heroPill" class="hero-pill"></div>
-        <h1 id="heroTitle"></h1>
-        <p id="heroDesc"></p>
-        <div class="hero-actions">
-          <a href="#catalog" class="btn-hero-primary" data-i18n="shopNow">Browse Collection ↓</a>
-          <a id="heroWaLink" href="#" target="_blank" rel="noopener" class="btn-hero-ghost" data-i18n="chatWa">Chat on WhatsApp</a>
-        </div>
-        <div class="trust-strip">
-          <div class="trust-item">✓ <span data-i18n="trust1">Cash on Delivery</span></div>
-          <div class="trust-item">✓ <span data-i18n="trust2">Check Before Paying</span></div>
-          <div class="trust-item">✓ <span data-i18n="trust3">24–48h Fast Delivery</span></div>
-        </div>
-      </div>
-    </section>
+  <!-- Full-Bleed Asymmetric Lookbook Hero -->
+  <section class="hero">
+    <div class="hero-visual">
+      <img id="heroVisualImg" src="" alt="Featured Collection" />
+      <div id="heroVisualCap" class="hero-visual-caption">Featured Edition</div>
+    </div>
 
-    <!-- Catalog -->
+    <div class="hero-copy">
+      <div id="heroPill" class="hero-eyebrow"></div>
+      <div class="hero-title-mask">
+        <h1 id="heroTitle"></h1>
+      </div>
+      <p id="heroDesc" class="hero-desc"></p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn-editorial">
+          <span data-i18n="shopNow">Explore Collection</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a id="heroWaLink" href="#" target="_blank" rel="noopener" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span data-i18n="chatWa">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Kinetic Marquee -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div id="marqueeTrack" class="marquee-track"></div>
+  </div>
+
+  <main class="container">
+    <!-- Architectural Catalog -->
     <section id="catalog">
-      <div class="catalog-head">
-        <h2 data-i18n="featuredTitle">Featured Collection</h2>
-        <div id="catPills" class="cat-pills"></div>
+      <div class="catalog-header">
+        <div>
+          <div class="catalog-kicker" data-i18n="catalogKicker">CURATED SELECTION</div>
+          <h2 data-i18n="featuredTitle">All Collection</h2>
+        </div>
+        <div id="catPills" class="filter-tabs"></div>
       </div>
       <div id="productGrid" class="product-grid"></div>
     </section>
 
-    <!-- Delivery & Payment Info -->
-    <section class="info-section">
-      <div class="info-card">
-        <h3>🚚 <span data-i18n="deliveryHeading">Delivery & Return Policy</span></h3>
-        <ul class="info-list">
-          <li id="deliveryDhakaRow"></li>
-          <li id="deliveryOutsideRow"></li>
-          <li data-i18n="deliveryCheck"><strong>Inspect before paying:</strong> Open & verify quality in front of the delivery rider.</li>
-        </ul>
+    <!-- Numbered Editorial Value Strip -->
+    <section class="story-grid" id="storyGrid">
+      <div class="story-cell reveal-item">
+        <div class="story-num">01</div>
+        <div class="story-title" data-i18n="st1Title">Cash on Delivery Nationwide</div>
+        <p id="deliveryDhakaRow" class="story-text"></p>
       </div>
-      <div class="info-card">
-        <h3>💳 <span data-i18n="paymentHeading">How to Order in 20 Seconds</span></h3>
-        <ul class="info-list">
-          <li data-i18n="step1"><strong>1.</strong> Pick your item & size and tap <strong>Order Now</strong>.</li>
-          <li data-i18n="step2"><strong>2.</strong> Enter your name, phone, and address (delivery charge updates automatically).</li>
-          <li data-i18n="step3"><strong>3.</strong> Tap <strong>Confirm on WhatsApp</strong> — no account or password needed!</li>
-        </ul>
+      <div class="story-cell reveal-item">
+        <div class="story-num">02</div>
+        <div class="story-title" data-i18n="st2Title">Inspect Before You Pay</div>
+        <p class="story-text" data-i18n="deliveryCheck">Check fabric, sizing, and authenticity right in front of the delivery rider.</p>
+      </div>
+      <div class="story-cell reveal-item">
+        <div class="story-num">03</div>
+        <div class="story-title" data-i18n="st3Title">20-Second WhatsApp Checkout</div>
+        <p id="deliveryOutsideRow" class="story-text"></p>
       </div>
     </section>
 
-    <!-- Reviews -->
-    <section style="margin-top: 26px;">
-      <h2 style="font-size: 18px; font-weight: 800;" data-i18n="reviewsHeading">Happy Customers Across Bangladesh</h2>
+    <!-- Customer Reviews -->
+    <section class="reviews-section">
+      <div class="catalog-kicker" data-i18n="revKicker">VERIFIED BUYERS</div>
+      <h2 style="font-family:'Cormorant Garamond','Hind Siliguri',serif; font-size:28px; font-weight:600;" data-i18n="reviewsHeading">Client Impressions</h2>
       <div id="reviewsGrid" class="reviews-grid"></div>
     </section>
   </main>
 
   <footer class="footer">
     <div id="footerShop"></div>
-    <div style="margin-top:6px;">
-      <span id="footerCredit"></span>
-    </div>
+    <div style="margin-top:6px;"><span id="footerCredit"></span></div>
   </footer>
 
-  <!-- Floating Mobile Checkout Bar -->
+  <!-- Floating Checkout Bar -->
   <div id="floatingCart" class="floating-cart">
     <div>
       <div id="fcMeta" class="fc-meta">0 items</div>
       <div id="fcTotal" class="fc-total">৳0</div>
     </div>
-    <button type="button" id="fcBtn" class="fc-cta" data-i18n="openCheckout">Order Now →</button>
+    <button type="button" id="fcBtn" class="fc-cta" data-i18n="openCheckout">Checkout →</button>
   </div>
 
   <!-- Drawer Backdrop -->
@@ -928,16 +955,16 @@
   <!-- Checkout Drawer -->
   <aside id="checkoutDrawer" class="drawer" aria-hidden="true">
     <div class="drawer-head">
-      <h3 data-i18n="checkoutTitle">Fast WhatsApp Checkout</h3>
+      <h3 data-i18n="checkoutTitle">Direct WhatsApp Checkout</h3>
       <button type="button" id="closeDrawerBtn" class="close-btn" aria-label="Close">✕</button>
     </div>
 
     <div class="drawer-body">
       <div id="cartItemsWrap"></div>
 
-      <div id="checkoutFormWrap" style="display:grid; gap:14px;">
+      <div id="checkoutFormWrap" style="display:grid; gap:13px;">
         <div class="form-group">
-          <label class="form-label" for="custName" data-i18n="labelName">Your Full Name *</label>
+          <label class="form-label" for="custName" data-i18n="labelName">Full Name *</label>
           <input id="custName" class="form-input" type="text" placeholder="e.g. Tanvir Ahmed" />
         </div>
 
@@ -947,12 +974,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="custAddress" data-i18n="labelAddress">Full Delivery Address *</label>
+          <label class="form-label" for="custAddress" data-i18n="labelAddress">Delivery Address *</label>
           <textarea id="custAddress" class="form-input" rows="2" placeholder="House, Road, Area, District"></textarea>
         </div>
 
         <div class="form-group">
-          <span class="form-label" data-i18n="labelZone">Select Delivery Area</span>
+          <span class="form-label" data-i18n="labelZone">Delivery Zone</span>
           <div class="zone-grid">
             <button type="button" id="zoneDhaka" class="zone-option active">
               <span class="zone-title" data-i18n="insideDhaka">Inside Dhaka</span>
@@ -970,11 +997,11 @@
           <div class="zone-grid">
             <button type="button" id="payCod" class="zone-option active">
               <span class="zone-title" data-i18n="payCodLabel">Cash on Delivery</span>
-              <span class="zone-price" data-i18n="payCodSub">Pay rider on arrival</span>
+              <span class="zone-price" data-i18n="payCodSub">Pay on arrival</span>
             </button>
             <button type="button" id="payBkash" class="zone-option">
               <span class="zone-title">bKash / Nagad</span>
-              <span class="zone-price" data-i18n="payBkashSub">Fast advance pay</span>
+              <span class="zone-price" data-i18n="payBkashSub">Fast advance</span>
             </button>
           </div>
         </div>
@@ -998,16 +1025,21 @@
 
     <div class="drawer-foot">
       <button type="button" id="submitWaBtn" class="btn-wa-submit">
-        <span>💬</span>
-        <span data-i18n="confirmWa">Confirm Order on WhatsApp</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span data-i18n="confirmWa">Confirm on WhatsApp</span>
       </button>
       <button type="button" id="copyOrderBtn" class="btn-copy-order" data-i18n="copyMessenger">
-        Copy Order Summary (for Messenger)
+        Copy Order Summary (Messenger)
       </button>
     </div>
   </aside>
 
   <div id="toast" class="toast"></div>
+
+  <!-- Lenis Smooth Scroll + GSAP ScrollTrigger (Gracefully skipped offline) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 
   <script>
     /* === SHOP_CONFIG_START === */
@@ -1108,96 +1140,90 @@
     /* === SHOP_CONFIG_END === */
 
     const THEMES = {
-      emerald:    { accent: "#0f5132", dark: "#0a3622", soft: "#e7f3ec" },
-      midnight:   { accent: "#1e293b", dark: "#0f172a", soft: "#e2e8f0" },
-      rose:       { accent: "#9f1239", dark: "#701a32", soft: "#ffe4e6" },
-      terracotta: { accent: "#9a3412", dark: "#6c230c", soft: "#ffedd5" },
-      gold:       { accent: "#854d0e", dark: "#5c3409", soft: "#fef3c7" }
+      emerald:    { mode: "light", accent: "#0f4c3a", accentInk: "#ffffff" },
+      rose:       { mode: "light", accent: "#881337", accentInk: "#ffffff" },
+      terracotta: { mode: "light", accent: "#9a3412", accentInk: "#ffffff" },
+      midnight:   { mode: "dark",  accent: "#d4af37", accentInk: "#0c0c0e" },
+      gold:       { mode: "dark",  accent: "#e2b857", accentInk: "#0c0c0e" }
     };
 
     const I18N = {
       en: {
         bag: "Bag",
-        shopNow: "Browse Collection ↓",
-        chatWa: "Chat on WhatsApp",
-        trust1: "Cash on Delivery",
-        trust2: "Check Before Paying",
-        trust3: "24–48h Fast Delivery",
-        featuredTitle: "Featured Collection",
+        shopNow: "Explore Collection",
+        chatWa: "WhatsApp",
+        catalogKicker: "CURATED SELECTION",
+        featuredTitle: "All Collection",
         allCat: "All",
         orderNow: "Order Now",
         addBag: "+ Bag",
-        deliveryHeading: "Delivery & Return Policy",
-        paymentHeading: "How to Order in 20 Seconds",
-        deliveryCheck: "<strong>Inspect before paying:</strong> Open & verify quality in front of the delivery rider.",
-        step1: "<strong>1.</strong> Pick your item & size and tap <strong>Order Now</strong>.",
-        step2: "<strong>2.</strong> Enter your name, phone, and address (delivery charge updates automatically).",
-        step3: "<strong>3.</strong> Tap <strong>Confirm on WhatsApp</strong> — no account or password needed!",
-        reviewsHeading: "Happy Customers Across Bangladesh",
-        openCheckout: "Order Now →",
-        checkoutTitle: "Fast WhatsApp Checkout",
-        labelName: "Your Full Name *",
+        st1Title: "Fast Nationwide Delivery",
+        st2Title: "Inspect Before Paying",
+        st3Title: "Direct WhatsApp Checkout",
+        deliveryCheck: "Open and inspect quality in front of the delivery rider before paying a single taka.",
+        revKicker: "VERIFIED BUYERS",
+        reviewsHeading: "Client Impressions",
+        openCheckout: "Checkout →",
+        checkoutTitle: "Direct WhatsApp Checkout",
+        labelName: "Full Name *",
         labelPhone: "Mobile Number (11 digits) *",
         labelAddress: "Full Delivery Address *",
-        labelZone: "Select Delivery Area",
+        labelZone: "Delivery Area",
         insideDhaka: "Inside Dhaka",
         outsideDhaka: "Outside Dhaka",
         labelPay: "Payment Method",
         payCodLabel: "Cash on Delivery",
-        payCodSub: "Pay rider on arrival",
-        payBkashSub: "Fast advance pay",
+        payCodSub: "Pay on arrival",
+        payBkashSub: "Fast advance",
         subtotal: "Subtotal",
         deliveryFee: "Delivery Charge",
         grandTotal: "Total Payable",
-        confirmWa: "Confirm Order on WhatsApp",
-        copyMessenger: "Copy Order Summary (for Messenger)",
-        emptyCart: "Your bag is empty. Tap any product to start your fast order!",
+        confirmWa: "Confirm on WhatsApp",
+        copyMessenger: "Copy Order (Messenger)",
+        emptyCart: "Your bag is empty. Select any product to place an instant order.",
         freeLabel: "FREE",
-        addedToast: "Added to bag!",
-        copiedToast: "Order copied! Paste directly into Messenger.",
-        fillError: "Please enter your name, 11-digit mobile number, and full address.",
+        addedToast: "Added to bag",
+        copiedToast: "Order copied — paste into Messenger",
+        fillError: "Please enter your name, 11-digit mobile number, and address.",
         itemsLabel: "item(s)"
       },
       bn: {
         bag: "ব্যাগ",
-        shopNow: "কালেকশন দেখুন ↓",
-        chatWa: "হোয়াটসঅ্যাপে কথা বলুন",
-        trust1: "সারাদেশে ক্যাশ অন ডেলিভারি",
-        trust2: "দেখে চেক করে নেওয়ার সুবিধা",
-        trust3: "২৪–৪৮ ঘণ্টায় দ্রুত ডেলিভারি",
-        featuredTitle: "আমাদের কালেকশন",
+        shopNow: "কালেকশন দেখুন",
+        chatWa: "হোয়াটসঅ্যাপ",
+        catalogKicker: "সম্পূর্ণ ক্যাটালগ",
+        featuredTitle: "সব কালেকশন একসাথে",
         allCat: "সবগুলো",
         orderNow: "অর্ডার করুন",
         addBag: "+ ব্যাগ",
-        deliveryHeading: "ডেলিভারি ও রিটার্ন পলিসি",
-        paymentHeading: "২০ সেকেন্ডে অর্ডার করার নিয়ম",
-        deliveryCheck: "<strong>চেক করে রিসিভ করুন:</strong> ডেলিভারি ম্যানের সামনে প্রোডাক্ট দেখে তারপর টাকা দিন।",
-        step1: "<strong>১.</strong> পছন্দের প্রোডাক্ট ও সাইজ বেছে <strong>অর্ডার করুন</strong> বাটনে ক্লিক করুন।",
-        step2: "<strong>২.</strong> আপনার নাম, মোবাইল নম্বর ও ঠিকানা লিখুন (ডেলিভারি চার্জ অটো হিসাব হবে)।",
-        step3: "<strong>৩.</strong> <strong>হোয়াটসঅ্যাপে কনফার্ম করুন</strong> বাটনে চাপ দিন — কোনো লগইন লাগবে না!",
-        reviewsHeading: "সারাদেশের ক্রেতাদের রিভিউ",
+        st1Title: "সারাদেশে দ্রুত ডেলিভারি",
+        st2Title: "চেক করে রিসিভ করুন",
+        st3Title: "২০ সেকেন্ডে WhatsApp অর্ডার",
+        deliveryCheck: "ডেলিভারি ম্যানের সামনে প্রোডাক্ট দেখে কোয়ালিটি নিশ্চিত হয়ে তারপর টাকা পরিশোধ করুন।",
+        revKicker: "ক্রেতাদের অভিজ্ঞতা",
+        reviewsHeading: "কাস্টমার রিভিউ",
         openCheckout: "অর্ডার করুন →",
-        checkoutTitle: "ফাস্ট হোয়াটসঅ্যাপ অর্ডার",
+        checkoutTitle: "ফাস্ট WhatsApp অর্ডার",
         labelName: "আপনার নাম *",
         labelPhone: "মোবাইল নম্বর (১১ ডিজিট) *",
         labelAddress: "সম্পূর্ণ ডেলিভারি ঠিকানা *",
-        labelZone: "ডেলিভারি এরিয়া সিলেক্ট করুন",
+        labelZone: "ডেলিভারি এরিয়া",
         insideDhaka: "ঢাকার ভেতরে",
         outsideDhaka: "ঢাকার বাইরে",
         labelPay: "পেমেন্ট মেথড",
         payCodLabel: "ক্যাশ অন ডেলিভারি",
-        payCodSub: "পণ্য হাতে পেয়ে টাকা দিন",
-        payBkashSub: "দ্রুত অ্যাডভান্স পেমেন্ট",
+        payCodSub: "হাতে পেয়ে টাকা দিন",
+        payBkashSub: "দ্রুত অ্যাডভান্স",
         subtotal: "প্রোডাক্ট মূল্য",
         deliveryFee: "ডেলিভারি চার্জ",
         grandTotal: "সর্বমোট বিল",
-        confirmWa: "হোয়াটসঅ্যাপে অর্ডার কনফার্ম করুন",
-        copyMessenger: "অর্ডার কপি করুন (মেসেঞ্জারের জন্য)",
-        emptyCart: "আপনার ব্যাগ খালি। অর্ডার করতে যেকোনো প্রোডাক্ট সিলেক্ট করুন!",
-        freeLabel: "ফ্রি!",
-        addedToast: "ব্যাগে যোগ হয়েছে!",
-        copiedToast: "অর্ডার কপি হয়েছে! এখন মেসেঞ্জারে পেস্ট করে পাঠিয়ে দিন।",
-        fillError: "দয়া করে আপনার নাম, সঠিক মোবাইল নম্বর এবং ঠিকানা লিখুন।",
+        confirmWa: "WhatsApp-এ অর্ডার কনফার্ম করুন",
+        copyMessenger: "অর্ডার কপি করুন (মেসেঞ্জার)",
+        emptyCart: "আপনার ব্যাগ খালি। যেকোনো প্রোডাক্ট সিলেক্ট করে অর্ডার শুরু করুন।",
+        freeLabel: "ফ্রি",
+        addedToast: "ব্যাগে যোগ হয়েছে",
+        copiedToast: "অর্ডার কপি হয়েছে — মেসেঞ্জারে পেস্ট করুন",
+        fillError: "দয়া করে আপনার নাম, ১১ ডিজিটের মোবাইল নম্বর এবং ঠিকানা লিখুন।",
         itemsLabel: "টি পণ্য"
       }
     };
@@ -1211,31 +1237,39 @@
       payment: "COD"
     };
 
-    SHOP_CONFIG.products.forEach(p => {
+    (SHOP_CONFIG.products || []).forEach(p => {
       state.selectedVariants[p.id] = (p.variants && p.variants[0]) || "Standard";
     });
 
     function applyTheme() {
       const t = THEMES[SHOP_CONFIG.theme] || THEMES.emerald;
+      document.body.classList.toggle("mode-dark", t.mode === "dark");
       document.documentElement.style.setProperty("--accent", t.accent);
-      document.documentElement.style.setProperty("--accent-dark", t.dark);
-      document.documentElement.style.setProperty("--accent-soft", t.soft);
+      document.documentElement.style.setProperty("--accent-ink", t.accentInk);
     }
 
     function placeholderSvg(title, accent) {
+      const safeTitle = String(title || "")
+        .slice(0, 26)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/'/g, "");
+      const safeMark = String(SHOP_CONFIG.shopMark || "S")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const darkMode = (THEMES[SHOP_CONFIG.theme] || THEMES.emerald).mode === "dark";
+      const bg1 = darkMode ? "#1b1b20" : "#f0ebe2";
+      const bg2 = darkMode ? "#111114" : "#e3dccf";
+      const txt = darkMode ? "#e8e4dc" : "#1f1d1a";
       const clean = encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f5f0e6"/>
-              <stop offset="100%" stop-color="#e8dfd0"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="600" fill="url(#g)"/>
-          <circle cx="300" cy="250" r="105" fill="${accent}" opacity="0.12"/>
-          <rect x="235" y="185" width="130" height="130" rx="28" fill="${accent}" opacity="0.22"/>
-          <text x="300" y="264" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-weight="700" fill="${accent}">${SHOP_CONFIG.shopMark}</text>
-          <text x="300" y="420" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#27272a">${title.slice(0, 26)}</text>
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="640" viewBox="0 0 600 640">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+          <rect width="600" height="640" fill="url(#g)"/>
+          <rect x="64" y="64" width="472" height="512" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.5"/>
+          <text x="300" y="310" text-anchor="middle" font-family="Georgia,serif" font-size="68" font-weight="600" fill="${accent}">${safeMark}</text>
+          <text x="300" y="420" text-anchor="middle" font-family="sans-serif" font-size="18" letter-spacing="3" fill="${txt}">${safeTitle.toUpperCase()}</text>
         </svg>`
       );
       return `data:image/svg+xml;charset=utf-8,${clean}`;
@@ -1250,31 +1284,43 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     function renderStaticText() {
       const l = state.lang;
       const dict = I18N[l];
+      const accent = (THEMES[SHOP_CONFIG.theme] || THEMES.emerald).accent;
       document.body.classList.toggle("lang-bn", l === "bn");
       document.title = `${SHOP_CONFIG.shopName} — ${l === "bn" ? SHOP_CONFIG.taglineBn : SHOP_CONFIG.taglineEn}`;
 
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === l);
-      });
-
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === l));
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.innerHTML = dict[key];
+        if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
       });
 
-      document.getElementById("announceBar").textContent = l === "bn" ? SHOP_CONFIG.announcementBn : SHOP_CONFIG.announcementEn;
       document.getElementById("brandMark").textContent = SHOP_CONFIG.shopMark;
       document.getElementById("brandName").textContent = SHOP_CONFIG.shopName;
-      document.getElementById("brandSub").textContent = l === "bn" ? SHOP_CONFIG.taglineBn : SHOP_CONFIG.taglineEn;
       document.getElementById("heroPill").textContent = l === "bn" ? SHOP_CONFIG.heroPillBn : SHOP_CONFIG.heroPillEn;
       document.getElementById("heroTitle").textContent = l === "bn" ? SHOP_CONFIG.heroTitleBn : SHOP_CONFIG.heroTitleEn;
       document.getElementById("heroDesc").textContent = l === "bn" ? SHOP_CONFIG.heroDescBn : SHOP_CONFIG.heroDescEn;
+
+      const heroProd = (SHOP_CONFIG.products || []).find(p => p.image) || (SHOP_CONFIG.products || [])[0];
+      const heroImg = document.getElementById("heroVisualImg");
+      heroImg.src = heroProd?.image || placeholderSvg(SHOP_CONFIG.shopName, accent);
+      heroImg.onerror = () => { heroImg.onerror = null; heroImg.src = placeholderSvg(SHOP_CONFIG.shopName, accent); };
+      document.getElementById("heroVisualCap").textContent = heroProd
+        ? `${l === "bn" ? heroProd.nameBn : heroProd.nameEn} · ${formatBDT(heroProd.price)}`
+        : SHOP_CONFIG.shopName;
+
+      // Infinite Marquee
+      const marqueeItems = l === "bn"
+        ? [SHOP_CONFIG.announcementBn, "সারাদেশে ক্যাশ অন ডেলিভারি", "চেক করে নেওয়ার সুবিধা", "১ ক্লিকে WhatsApp অর্ডার"]
+        : [SHOP_CONFIG.announcementEn, "CASH ON DELIVERY NATIONWIDE", "CHECK BEFORE PAYING", "20-SECOND WHATSAPP ORDER"];
+      const repeated = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems];
+      document.getElementById("marqueeTrack").innerHTML = repeated
+        .map(txt => `<span class="marquee-item">${txt}<span class="marquee-dot"></span></span>`)
+        .join("");
 
       const waGreeting = encodeURIComponent(l === "bn"
         ? `আসসালামু আলাইকুম! ${SHOP_CONFIG.shopName} থেকে অর্ডার সম্পর্কে জানতে চাই।`
@@ -1282,44 +1328,41 @@
       );
       document.getElementById("heroWaLink").href = `https://wa.me/${SHOP_CONFIG.shopWhatsapp}?text=${waGreeting}`;
 
-      document.getElementById("deliveryDhakaRow").innerHTML = l === "bn"
-        ? `<strong>ঢাকার ভেতরে:</strong> ২৪–৪৮ ঘণ্টায় হোম ডেলিভারি — মাত্র <strong>${formatBDT(SHOP_CONFIG.dhakaDelivery)}</strong>`
-        : `<strong>Inside Dhaka:</strong> 24–48h doorstep delivery — <strong>${formatBDT(SHOP_CONFIG.dhakaDelivery)}</strong>`;
-      document.getElementById("deliveryOutsideRow").innerHTML = l === "bn"
-        ? `<strong>ঢাকার বাইরে:</strong> ৪৮–৭২ ঘণ্টায় সারাদেশে ডেলিভারি — <strong>${formatBDT(SHOP_CONFIG.outsideDelivery)}</strong>`
-        : `<strong>Outside Dhaka:</strong> 48–72h nationwide courier — <strong>${formatBDT(SHOP_CONFIG.outsideDelivery)}</strong>`;
+      document.getElementById("deliveryDhakaRow").textContent = l === "bn"
+        ? `ঢাকার ভেতরে ২৪–৪৮ ঘণ্টায় হোম ডেলিভারি (${SHOP_CONFIG.dhakaDelivery === 0 ? "ফ্রি" : formatBDT(SHOP_CONFIG.dhakaDelivery)}) এবং ঢাকার বাইরে ৪৮–৭২ ঘণ্টা।`
+        : `Inside Dhaka 24–48h doorstep delivery (${SHOP_CONFIG.dhakaDelivery === 0 ? "FREE" : formatBDT(SHOP_CONFIG.dhakaDelivery)}) and 48–72h nationwide.`;
 
-      document.getElementById("zoneDhakaPrice").textContent = formatBDT(SHOP_CONFIG.dhakaDelivery);
-      document.getElementById("zoneOutsidePrice").textContent = formatBDT(SHOP_CONFIG.outsideDelivery);
+      document.getElementById("deliveryOutsideRow").textContent = l === "bn"
+        ? `কোনো অ্যাকাউন্ট বা পাসওয়ার্ড লাগবে না — সাইজ বেছে সরাসরি WhatsApp-এ অর্ডার কনফার্ম করুন।`
+        : `No account or login needed — choose your size and confirm directly on WhatsApp in seconds.`;
 
+      document.getElementById("zoneDhakaPrice").textContent = SHOP_CONFIG.dhakaDelivery === 0 ? dict.freeLabel : formatBDT(SHOP_CONFIG.dhakaDelivery);
+      document.getElementById("zoneOutsidePrice").textContent = SHOP_CONFIG.outsideDelivery === 0 ? dict.freeLabel : formatBDT(SHOP_CONFIG.outsideDelivery);
       document.getElementById("footerShop").textContent = `© ${new Date().getFullYear()} ${SHOP_CONFIG.shopName}. All rights reserved.`;
 
       if (SHOP_CONFIG.isPreviewDemo) {
         const ribbon = document.getElementById("previewRibbon");
         ribbon.style.display = "flex";
-        document.getElementById("previewText").innerHTML = `<strong>LIVE PREVIEW DEMO</strong> prepared for <strong>${SHOP_CONFIG.shopName}</strong>`;
-        const agencyMsg = encodeURIComponent(`Assalamu Alaikum! I saw the live preview demo for ${SHOP_CONFIG.shopName} and want to make it live for my shop.`);
+        document.getElementById("previewText").innerHTML = `<strong>LIVE PREVIEW</strong> prepared for <strong>${SHOP_CONFIG.shopName}</strong>`;
+        const agencyMsg = encodeURIComponent(`Assalamu Alaikum! I saw the live preview for ${SHOP_CONFIG.shopName} and want to launch it for my store.`);
         document.getElementById("previewCta").href = `https://wa.me/${SHOP_CONFIG.agencyWhatsapp}?text=${agencyMsg}`;
-        document.getElementById("footerCredit").innerHTML = `Preview demo crafted by <a href="https://wa.me/${SHOP_CONFIG.agencyWhatsapp}?text=${agencyMsg}" target="_blank" rel="noopener">${SHOP_CONFIG.agencyName}</a>`;
+        document.getElementById("footerCredit").innerHTML = `Editorial preview by <a href="https://wa.me/${SHOP_CONFIG.agencyWhatsapp}?text=${agencyMsg}" target="_blank" rel="noopener">${SHOP_CONFIG.agencyName}</a>`;
       } else {
         document.getElementById("previewRibbon").style.display = "none";
-        document.getElementById("footerCredit").textContent = l === "bn"
-          ? "হোয়াটসঅ্যাপে দ্রুত ও নিরাপদ অর্ডার সিস্টেম"
-          : "Fast & direct WhatsApp ordering experience";
+        document.getElementById("footerCredit").textContent = l === "bn" ? "অফিশিয়াল অনলাইন স্টোর" : "Official Online Store";
       }
     }
 
     function renderCategories() {
       const l = state.lang;
-      const cats = ["ALL", ...new Set(SHOP_CONFIG.products.map(p => p.category))];
+      const cats = ["ALL", ...new Set((SHOP_CONFIG.products || []).map(p => p.category))];
       const wrap = document.getElementById("catPills");
       wrap.innerHTML = cats.map(c => {
-        const sample = SHOP_CONFIG.products.find(p => p.category === c);
+        const sample = (SHOP_CONFIG.products || []).find(p => p.category === c);
         const label = c === "ALL" ? I18N[l].allCat : (l === "bn" && sample?.categoryBn ? sample.categoryBn : c);
-        return `<button type="button" class="cat-pill ${state.category === c ? "active" : ""}" data-cat="${c}">${label}</button>`;
+        return `<button type="button" class="filter-tab ${state.category === c ? "active" : ""}" data-cat="${c}">${label}</button>`;
       }).join("");
-
-      wrap.querySelectorAll(".cat-pill").forEach(btn => {
+      wrap.querySelectorAll(".filter-tab").forEach(btn => {
         btn.addEventListener("click", () => {
           state.category = btn.dataset.cat;
           renderCategories();
@@ -1333,25 +1376,25 @@
       const dict = I18N[l];
       const accent = (THEMES[SHOP_CONFIG.theme] || THEMES.emerald).accent;
       const items = state.category === "ALL"
-        ? SHOP_CONFIG.products
-        : SHOP_CONFIG.products.filter(p => p.category === state.category);
+        ? (SHOP_CONFIG.products || [])
+        : (SHOP_CONFIG.products || []).filter(p => p.category === state.category);
 
       const grid = document.getElementById("productGrid");
-      grid.innerHTML = items.map(p => {
+      grid.innerHTML = items.map((p, idx) => {
         const title = l === "bn" ? p.nameBn : p.nameEn;
         const desc = l === "bn" ? p.descBn : p.descEn;
-        const disc = p.oldPrice && p.oldPrice > p.price
-          ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)
-          : 0;
+        const disc = p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
         const imgSrc = p.image ? p.image : placeholderSvg(p.nameEn, accent);
         const activeVar = state.selectedVariants[p.id];
+        const num = String(idx + 1).padStart(2, "0");
 
         return `
-          <article class="product-card">
+          <article class="product-card gsap-card">
             <div class="product-media">
-              <img src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.src='${placeholderSvg(p.nameEn, accent)}'" />
-              ${disc > 0 ? `<span class="discount-badge">-${disc}%</span>` : ""}
-              ${p.tag ? `<span class="tag-badge">${p.tag}</span>` : ""}
+              <img src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='${placeholderSvg(p.nameEn, accent)}'" />
+              <span class="prod-index">${num}</span>
+              ${disc > 0 ? `<span class="prod-discount">-${disc}%</span>` : ""}
+              ${p.tag ? `<span class="prod-tag">${p.tag}</span>` : ""}
             </div>
             <div class="product-body">
               <h3 class="product-title">${title}</h3>
@@ -1366,8 +1409,8 @@
                 ${p.oldPrice ? `<span class="price-old">${formatBDT(p.oldPrice)}</span>` : ""}
               </div>
               <div class="card-actions">
-                <button type="button" class="btn-order-now" data-order="${p.id}">${dict.orderNow}</button>
-                <button type="button" class="btn-add-bag" data-add="${p.id}">${dict.addBag}</button>
+                <button type="button" class="btn-order" data-order="${p.id}">${dict.orderNow}</button>
+                <button type="button" class="btn-bag" data-add="${p.id}">${dict.addBag}</button>
               </div>
             </div>
           </article>
@@ -1380,47 +1423,33 @@
           renderProducts();
         });
       });
-
-      grid.querySelectorAll("[data-add]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          addToCart(btn.dataset.add, false);
-        });
-      });
-
-      grid.querySelectorAll("[data-order]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          addToCart(btn.dataset.order, true);
-        });
-      });
+      grid.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.add, false)));
+      grid.querySelectorAll("[data-order]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.order, true)));
     }
 
     function renderReviews() {
       const l = state.lang;
       document.getElementById("reviewsGrid").innerHTML = (SHOP_CONFIG.reviews || []).map(r => `
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>"${l === "bn" ? r.textBn : r.textEn}"</p>
+        <div class="review-card reveal-item">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p style="margin-top:8px;">"${l === "bn" ? r.textBn : r.textEn}"</p>
+          </div>
           <div class="review-author">— ${r.author}</div>
         </div>
       `).join("");
     }
 
     function addToCart(productId, openImmediately) {
-      const prod = SHOP_CONFIG.products.find(p => p.id === productId);
+      const prod = (SHOP_CONFIG.products || []).find(p => p.id === productId);
       if (!prod) return;
       const variant = state.selectedVariants[productId] || "Standard";
       const existing = state.cart.find(i => i.id === productId && i.variant === variant);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        state.cart.push({ id: prod.id, variant, qty: 1 });
-      }
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: prod.id, variant, qty: 1 });
       renderCartUI();
-      if (openImmediately) {
-        openDrawer();
-      } else {
-        showToast(I18N[state.lang].addedToast);
-      }
+      if (openImmediately) openDrawer();
+      else showToast(I18N[state.lang].addedToast);
     }
 
     function updateQty(index, delta) {
@@ -1431,17 +1460,13 @@
     }
 
     function computeTotals() {
-      let subtotal = 0;
-      let count = 0;
+      let subtotal = 0, count = 0;
       state.cart.forEach(item => {
-        const prod = SHOP_CONFIG.products.find(p => p.id === item.id);
-        if (prod) {
-          subtotal += prod.price * item.qty;
-          count += item.qty;
-        }
+        const prod = (SHOP_CONFIG.products || []).find(p => p.id === item.id);
+        if (prod) { subtotal += prod.price * item.qty; count += item.qty; }
       });
       const baseDelivery = state.zone === "dhaka" ? SHOP_CONFIG.dhakaDelivery : SHOP_CONFIG.outsideDelivery;
-      const isFree = SHOP_CONFIG.freeDeliveryOver > 0 && subtotal >= SHOP_CONFIG.freeDeliveryOver;
+      const isFree = baseDelivery === 0 || (SHOP_CONFIG.freeDeliveryOver > 0 && subtotal >= SHOP_CONFIG.freeDeliveryOver);
       const delivery = count === 0 ? 0 : (isFree ? 0 : baseDelivery);
       return { subtotal, delivery, isFree, total: subtotal + delivery, count };
     }
@@ -1472,7 +1497,7 @@
           const img = prod.image || placeholderSvg(prod.nameEn, accent);
           return `
             <div class="cart-item">
-              <img class="cart-thumb" src="${img}" alt="${title}" onerror="this.src='${placeholderSvg(prod.nameEn, accent)}'" />
+              <img class="cart-thumb" src="${img}" alt="${title}" onerror="this.onerror=null;this.src='${placeholderSvg(prod.nameEn, accent)}'" />
               <div class="cart-info">
                 <div class="cart-name">${title}</div>
                 <div class="cart-meta">${item.variant} · ${formatBDT(prod.price)}</div>
@@ -1485,7 +1510,6 @@
             </div>
           `;
         }).join("") + `</div>`;
-
         wrap.querySelectorAll("[data-qty-minus]").forEach(b => b.addEventListener("click", () => updateQty(Number(b.dataset.qtyMinus), -1)));
         wrap.querySelectorAll("[data-qty-plus]").forEach(b => b.addEventListener("click", () => updateQty(Number(b.dataset.qtyPlus), 1)));
       }
@@ -1506,7 +1530,6 @@
       document.getElementById("checkoutDrawer").setAttribute("aria-hidden", "false");
       renderCartUI();
     }
-
     function closeDrawer() {
       document.getElementById("drawerBackdrop").classList.remove("open");
       document.getElementById("checkoutDrawer").classList.remove("open");
@@ -1517,27 +1540,18 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
-
-      if (state.cart.length === 0) {
-        showToast(I18N[state.lang].emptyCart);
-        return null;
-      }
-      if (!name || phone.length < 10 || !address) {
-        showToast(I18N[state.lang].fillError);
-        return null;
-      }
-
+      if (state.cart.length === 0) { showToast(I18N[state.lang].emptyCart); return null; }
+      if (!name || phone.length < 10 || !address) { showToast(I18N[state.lang].fillError); return null; }
       const { subtotal, delivery, isFree, total } = computeTotals();
       const orderCode = "ORD-" + Math.floor(1000 + Math.random() * 9000);
       const lines = state.cart.map((item, i) => {
         const prod = SHOP_CONFIG.products.find(p => p.id === item.id);
         return `${i + 1}. ${prod.nameEn} (${item.variant}) x${item.qty} = ${formatBDT(prod.price * item.qty)}`;
       }).join("\n");
-
       const zoneLabel = state.zone === "dhaka" ? "Inside Dhaka" : "Outside Dhaka";
       return [
-        `🛍️ *NEW ORDER — ${SHOP_CONFIG.shopName}*`,
-        `Order Ref: ${orderCode}`,
+        `*NEW ORDER — ${SHOP_CONFIG.shopName}*`,
+        `Ref: ${orderCode}`,
         `--------------------------`,
         lines,
         `--------------------------`,
@@ -1546,25 +1560,17 @@
         `*Grand Total: ${formatBDT(total)}*`,
         `Payment: ${state.payment}`,
         `--------------------------`,
-        `👤 Name: ${name}`,
-        `📞 Phone: ${phone}`,
-        `📍 Address: ${address}`
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Address: ${address}`
       ].join("\n");
     }
 
-    // Event bindings
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.lang = btn.dataset.lang;
-        renderAll();
-      });
-    });
-
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => { state.lang = btn.dataset.lang; renderAll(); }));
     document.getElementById("headerBagBtn").addEventListener("click", openDrawer);
     document.getElementById("fcBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
-
     document.getElementById("zoneDhaka").addEventListener("click", () => { state.zone = "dhaka"; renderCartUI(); });
     document.getElementById("zoneOutside").addEventListener("click", () => { state.zone = "outside"; renderCartUI(); });
     document.getElementById("payCod").addEventListener("click", () => { state.payment = "COD"; renderCartUI(); });
@@ -1573,19 +1579,13 @@
     document.getElementById("submitWaBtn").addEventListener("click", () => {
       const msg = buildOrderMessage();
       if (!msg) return;
-      const url = `https://wa.me/${SHOP_CONFIG.shopWhatsapp}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener");
+      window.open(`https://wa.me/${SHOP_CONFIG.shopWhatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
-
     document.getElementById("copyOrderBtn").addEventListener("click", async () => {
       const msg = buildOrderMessage();
       if (!msg) return;
-      try {
-        await navigator.clipboard.writeText(msg);
-        showToast(I18N[state.lang].copiedToast);
-      } catch {
-        prompt("Copy your order summary:", msg);
-      }
+      try { await navigator.clipboard.writeText(msg); showToast(I18N[state.lang].copiedToast); }
+      catch { prompt("Copy your order summary:", msg); }
     });
 
     function renderAll() {
@@ -1598,6 +1598,64 @@
     }
 
     renderAll();
+
+    // Progressive Awwwards Motion: Lenis Smooth Scroll + GSAP ScrollTrigger (only when online)
+    window.addEventListener("load", () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (typeof window.gsap === "undefined") return;
+      if (typeof window.ScrollTrigger !== "undefined") {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+      }
+
+      if (typeof window.Lenis !== "undefined") {
+        const lenis = new window.Lenis({
+          duration: 1.15,
+          easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+        if (window.ScrollTrigger) {
+          lenis.on("scroll", window.ScrollTrigger.update);
+        }
+        window.gsap.ticker.add(time => lenis.raf(time * 1000));
+        window.gsap.ticker.lagSmoothing(0);
+      }
+
+      // Hero editorial entrance
+      window.gsap.from("#heroVisualImg", { scale: 1.12, duration: 1.35, ease: "power3.out" });
+      window.gsap.from(".hero-copy > *", {
+        y: 26,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.1,
+        ease: "power3.out",
+        clearProps: "transform,opacity"
+      });
+
+      // Scroll-choreographed cards & editorial strip
+      if (window.ScrollTrigger) {
+        window.gsap.utils.toArray(".gsap-card").forEach((card, i) => {
+          window.gsap.from(card, {
+            y: 36,
+            opacity: 0,
+            duration: 0.75,
+            delay: (i % 3) * 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: card, start: "top 88%", once: true }
+          });
+        });
+
+        window.gsap.from(".reveal-item", {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: "#storyGrid", start: "top 86%", once: true }
+        });
+      }
+    });
   </script>
 </body>
 </html>

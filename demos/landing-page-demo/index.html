@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Landing Page — Fast Direct Order</title>
+  <meta name="description" content="High-converting single-product landing page with embedded direct Cash on Delivery order form." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-soft: #efebe3;
+      --ink: #111315;
+      --muted: #57534e;
+      --hairline: rgba(17, 19, 21, 0.11);
+      --brand: #0f3d3e;
+      --brand-dark: #092627;
+      --cta: #15803d;
+      --cta-dark: #166534;
+      --gold: #b8860b;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+
+    body.mode-dark-lux {
+      --bg: #0c0d10;
+      --surface: #15171c;
+      --surface-soft: #1d2027;
+      --ink: #f5f3ee;
+      --muted: #9ca3af;
+      --hairline: rgba(245, 243, 238, 0.12);
+      --brand: #d4af37;
+      --brand-dark: #b49022;
+      --cta: #16a34a;
+      --cta-dark: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+    img { display: block; max-width: 100%; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Preview Ribbon */
+    .preview-ribbon {
+      background: #111827;
+      color: #f3f4f6;
+      font-size: 11.5px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .preview-ribbon strong { color: #fbbf24; }
+    .preview-ribbon a {
+      background: #fbbf24;
+      color: #111827;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Offer Top Bar */
+    .offer-strip {
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 12px;
+    }
+    body.mode-dark-lux .offer-strip { color: #0c0d10; font-weight: 700; }
+
+    /* Centered Single-Column Conversion Container (Max 680px = True Landing Page Focus!) */
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Brand Bar */
+    .brand-bar {
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .brand-id { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; }
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid var(--brand);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .hotline-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Hero Sales Block */
+    .hero {
+      padding: 22px 0 26px;
+      display: grid;
+      gap: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(25px, 6vw, 36px);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      aspect-ratio: 4 / 3.4;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .save-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Interactive Gallery Thumbs */
+    .thumb-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .thumb-btn {
+      border: 2px solid var(--hairline);
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      opacity: 0.72;
+      transition: all 0.18s ease;
+      background: var(--surface);
+    }
+    .thumb-btn.active { border-color: var(--brand); opacity: 1; }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Price Anchor & Primary CTA */
+    .price-strip {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .price-old { font-size: 14px; color: var(--muted); text-decoration: line-through; }
+    .price-now { font-size: 28px; font-weight: 800; color: var(--brand); line-height: 1.1; }
+    .price-note { font-size: 12px; color: var(--muted); }
+
+    .btn-order-jump {
+      width: 100%;
+      min-height: 52px;
+      background: var(--cta);
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 700;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.28);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .btn-order-jump:hover { background: var(--cta-dark); transform: translateY(-1px); }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .trust-box {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 10px 6px;
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+    }
+    .trust-box svg { color: var(--brand); }
+
+    /* Sections */
+    .section {
+      padding: 28px 0 8px;
+      border-top: 1px solid var(--hairline);
+      margin-top: 18px;
+    }
+    .sec-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.28;
+    }
+
+    /* Why Buy Checklist */
+    .benefit-list {
+      display: grid;
+      gap: 10px;
+    }
+    .benefit-item {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 14.5px;
+    }
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    body.mode-dark-lux .check-circle { color: #0c0d10; }
+
+    /* Reviews */
+    .rev-list { display: grid; gap: 10px; }
+    .rev-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .rev-stars { color: #f59e0b; font-size: 13px; letter-spacing: 2px; margin-bottom: 4px; }
+    .rev-by { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    /* EMBEDDED DIRECT ORDER FORM (The Heart of a BD Landing Page!) */
+    .order-card {
+      background: var(--surface);
+      border: 2px solid var(--brand);
+      border-radius: 18px;
+      padding: 20px 16px;
+      display: grid;
+      gap: 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.10);
+    }
+    .order-head {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .order-head h2 { font-size: 21px; font-weight: 700; }
+    .order-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .pkg-grid { display: grid; gap: 10px; }
+    .pkg-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--hairline);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .pkg-opt.active {
+      border-color: var(--brand);
+      background: var(--surface-soft);
+    }
+    .pkg-left { display: flex; align-items: flex-start; gap: 10px; }
+    .radio-ring {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pkg-opt.active .radio-ring { border-color: var(--brand); }
+    .pkg-opt.active .radio-ring::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .pkg-title { font-size: 14.5px; font-weight: 700; }
+    .pkg-sub { font-size: 12px; color: var(--muted); }
+    .pkg-badge {
+      display: inline-block;
+      background: var(--cta);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .pkg-price { font-size: 17px; font-weight: 800; color: var(--brand); white-space: nowrap; }
+
+    .variant-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .var-pill {
+      min-height: 40px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--hairline);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .var-pill.active {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+    }
+    body.mode-dark-lux .var-pill.active { color: #0c0d10; }
+
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 700; }
+    .field input, .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1.5px solid var(--hairline);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14.5px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--brand); }
+
+    .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .zone-btn {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--hairline);
+      background: var(--bg);
+      text-align: left;
+    }
+    .zone-btn.active { border-color: var(--brand); background: var(--surface-soft); }
+    .zone-t { font-size: 13px; font-weight: 700; display: block; }
+    .zone-p { font-size: 12.5px; color: var(--brand); font-weight: 700; }
+
+    .bill-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .bill-row { display: flex; justify-content: space-between; }
+    .bill-row.grand {
+      border-top: 1px dashed var(--hairline);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .btn-submit {
+      width: 100%;
+      min-height: 54px;
+      background: var(--cta);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.30);
+    }
+    .btn-submit:disabled { opacity: 0.65; cursor: wait; }
+
+    /* Order Success Receipt State */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 16px 8px;
+      gap: 12px;
+    }
+    .success-box.show { display: grid; }
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #15803d;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+    }
+    .receipt-pre {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 8px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 11px;
+      padding: 13px 14px;
+    }
+    details.faq-item summary { font-weight: 700; font-size: 14px; cursor: pointer; }
+    details.faq-item p { margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Sticky Bottom Bar (Auto-hides near #order-form) */
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--hairline);
+      padding: 10px 14px;
+      z-index: 45;
+      transition: transform 0.25s ease;
+    }
+    .sticky-cta.hidden { transform: translateY(120%); }
+    .sticky-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sticky-price { font-size: 18px; font-weight: 800; color: var(--brand); line-height: 1.1; }
+    .sticky-sub { font-size: 11px; color: var(--muted); }
+    .sticky-btn {
+      background: var(--cta);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="previewRibbon" class="preview-ribbon" style="display:none;">
+    <span id="previewText"></span>
+    <a id="previewCta" href="#" target="_blank" rel="noopener">আপনার প্রোডাক্টের জন্য বানান (৳১,৫০০)</a>
+  </div>
+
+  <div id="offerStrip" class="offer-strip"></div>
+
+  <div class="wrap">
+    <header class="brand-bar">
+      <div class="brand-id">
+        <span id="brandMark" class="brand-badge">WB</span>
+        <span id="brandName">Brand Name</span>
+      </div>
+      <a id="hotlineLink" href="#" class="hotline-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="hotlineText">01700-000000</span>
+      </a>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroHeadline"></h1>
+      <p id="heroSub" class="hero-sub"></p>
+
+      <div class="hero-media">
+        <img id="mainPhoto" src="" alt="Product" />
+        <span id="savePill" class="save-pill"></span>
+      </div>
+
+      <div id="thumbRow" class="thumb-row"></div>
+
+      <div class="price-strip">
+        <div>
+          <div id="heroOldPrice" class="price-old"></div>
+          <div id="heroPrice" class="price-now"></div>
+        </div>
+        <div id="heroPriceNote" class="price-note"></div>
+      </div>
+
+      <a href="#order-form" class="btn-order-jump">
+        <span>অর্ডার করতে এখানে ক্লিক করুন</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </a>
+
+      <div class="trust-row">
+        <div class="trust-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>ক্যাশ অন ডেলিভারি</span>
+        </div>
+        <div class="trust-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span>চেক করে টাকা দিন</span>
+        </div>
+        <div class="trust-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>২৪–৪৮ ঘণ্টায় ডেলিভারি</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title" id="benefitsTitle">কেন আমাদের থেকে নেবেন?</h2>
+      <div id="benefitList" class="benefit-list"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title">কাস্টমারদের রিভিউ</h2>
+      <div id="revList" class="rev-list"></div>
+    </section>
+
+    <!-- EMBEDDED DIRECT ORDER FORM -->
+    <section class="section" id="order-form">
+      <div class="order-card">
+        <div class="order-head">
+          <h2>অর্ডার করতে নিচের ফর্মটি পূরণ করুন</h2>
+          <p>কোনো অগ্রিম লাগবে না — প্রোডাক্ট হাতে পেয়ে চেক করে টাকা দিন</p>
+        </div>
+
+        <div id="formContainer" style="display:grid; gap:15px;">
+          <div class="field">
+            <label>১. প্যাকেজ সিলেক্ট করুন:</label>
+            <div id="pkgGrid" class="pkg-grid"></div>
+          </div>
+
+          <div class="field">
+            <label>২. কালার / সাইজ সিলেক্ট করুন:</label>
+            <div id="variantPills" class="variant-pills"></div>
+          </div>
+
+          <div class="field">
+            <label for="fName">৩. আপনার সম্পূর্ণ নাম *</label>
+            <input id="fName" type="text" placeholder="যেমন: তানভীর আহমেদ" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="fPhone">৪. আপনার মোবাইল নম্বর (১১ ডিজিট) *</label>
+            <input id="fPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="fAddress">৫. সম্পূর্ণ ডেলিভারি ঠিকানা *</label>
+            <textarea id="fAddress" rows="2" placeholder="বাসা নং, রোড, এলাকা, থানা ও জেলা"></textarea>
+          </div>
+
+          <div class="field">
+            <label>৬. ডেলিভারি এরিয়া সিলেক্ট করুন:</label>
+            <div class="zone-grid">
+              <button type="button" id="zDhaka" class="zone-btn active">
+                <span class="zone-t">ঢাকার ভেতরে</span>
+                <span id="zDhakaP" class="zone-p">৳70</span>
+              </button>
+              <button type="button" id="zOutside" class="zone-btn">
+                <span class="zone-t">ঢাকার বাইরে</span>
+                <span id="zOutsideP" class="zone-p">৳130</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bill-box">
+            <div class="bill-row">
+              <span id="billPkgLabel">প্রোডাক্ট মূল্য</span>
+              <strong id="billSub">৳0</strong>
+            </div>
+            <div class="bill-row">
+              <span>ডেলিভারি চার্জ</span>
+              <strong id="billDel">৳0</strong>
+            </div>
+            <div class="bill-row grand">
+              <span>সর্বমোট বিল (ক্যাশ অন ডেলিভারি)</span>
+              <span id="billTotal">৳0</span>
+            </div>
+          </div>
+
+          <div id="errBox" class="error-msg">দয়া করে আপনার নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর এবং ঠিকানা লিখুন।</div>
+
+          <button type="button" id="confirmOrderBtn" class="btn-submit">
+            <span id="confirmBtnLabel">অর্ডার কনফার্ম করুন</span>
+          </button>
+        </div>
+
+        <!-- Instant Confirmation Receipt -->
+        <div id="successBox" class="success-box">
+          <div class="success-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3 style="font-size:20px;">আলহামদুলিল্লাহ! আপনার অর্ডার কনফার্ম হয়েছে</h3>
+          <p style="font-size:13.5px; color:var(--muted);">খুব শীঘ্রই আমাদের প্রতিনিধি আপনাকে কল করে অর্ডারটি ভেরিফাই করবেন।</p>
+          <div id="receiptText" class="receipt-pre"></div>
+          <a id="waReceiptBtn" href="#" target="_blank" rel="noopener" class="btn-submit" style="text-decoration:none; font-size:15px;">
+            WhatsApp-এ অর্ডার কপি পাঠান
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title">সাধারণ প্রশ্ন ও উত্তর</h2>
+      <div id="faqList" class="faq-list"></div>
+    </section>
+
+    <footer id="footerLine"></footer>
+  </div>
+
+  <div id="stickyCta" class="sticky-cta">
+    <div class="sticky-inner">
+      <div>
+        <div id="stickyPrice" class="sticky-price">৳950</div>
+        <div class="sticky-sub">ক্যাশ অন ডেলিভারি · ০৳ অগ্রিম</div>
+      </div>
+      <a href="#order-form" class="sticky-btn">অর্ডার করুন ↓</a>
+    </div>
+  </div>
+
+  <script>
+    /* === LANDING_CONFIG_START === */
+    const LANDING_CONFIG = {
+      isPreviewDemo: true,
+      darkMode: true,
+      brandName: "Thessivo Watch Demo",
+      brandMark: "TW",
+      hotline: "01617-766022",
+      shopWhatsapp: "8801617766022",
+      agencyName: "Thessivo Web Studio",
+      agencyWhatsapp: "8801617766022",
+      facebookPixelId: "",        // Optional: Paste client's Meta Pixel ID here
+      googleSheetWebhookUrl: "",  // Optional: Paste free Google Apps Script Web App URL to auto-save orders!
+      offerStrip: "উইন্টার স্পেশাল অফার: ২ পিস কম্বো অর্ডারে সারাদেশে ডেলিভারি সম্পূর্ণ ফ্রি!",
+      headline: "Poedagar 615 লাক্সারি মেনস ওয়াচ — প্রিমিয়াম বক্স ও ১ বছরের গ্যারান্টিসহ",
+      subheadline: "ওয়াটারপ্রুফ, স্ক্র্যাচপ্রুফ স্টেইনলেস স্টিল বডি — অফিস, পার্টি কিংবা গিফটের জন্য পারফেক্ট। ডেলিভারি ম্যানের সামনে চেক করে তারপর টাকা দিন।",
+      saveBadge: "৩০% ছাড় + বক্স ফ্রি",
+      oldPrice: 1350,
+      heroPrice: 950,
+      priceNote: "একটিও টাকা অগ্রিম লাগবে না · ক্যাশ অন ডেলিভারি",
+      dhakaDelivery: 70,
+      outsideDelivery: 130,
+      photos: [
+        "assets/poedagar-615.jpg",
+        "assets/binbond-2521.jpg",
+        "assets/sona-ladies.jpg"
+      ],
+      benefitsTitle: "কেন এই ঘড়িটি আপনার কালেকশনে থাকা উচিত?",
+      benefits: [
+        "১০০% ওয়াটারপ্রুফ এবং স্ক্র্যাচ-রেজিস্ট্যান্ট হার্ডলেক্স গ্লাস — প্রতিদিনের ব্যবহারেও চকচকে থাকে।",
+        "প্রিমিয়াম ম্যাট ব্ল্যাক গিফট বক্স সম্পূর্ণ ফ্রি — সরাসরি প্রিয়জনকে উপহার দিতে পারবেন।",
+        "অফিশিয়াল ১ বছরের মেশিন সার্ভিসিং ওয়ারেন্টি — নিশ্চিন্তে ব্যবহার করুন।",
+        "সারাদেশে হোম ডেলিভারি: ডেলিভারি রাইডারের সামনে ঘড়ি হাতে নিয়ে দেখে তারপর টাকা দিন।"
+      ],
+      packages: [
+        { id: "single", title: "১ পিস Poedagar 615 + ফ্রি গিফট বক্স", sub: "নিজের ব্যবহারের জন্য সেরা", price: 950, freeDelivery: false, badge: "" },
+        { id: "combo",  title: "২ পিস স্পেশাল কম্বো (২টি ঘড়ি + ২টি বক্স)", sub: "২১০৳ সাশ্রয় + সারাদেশে ডেলিভারি একদম ফ্রি!", price: 1790, freeDelivery: true, badge: "জনপ্রিয় · ফ্রি ডেলিভারি" }
+      ],
+      variants: ["Black Sunburst Dial", "Steel Silver Dial", "Chronograph Black"],
+      reviews: [
+        { text: "উত্তরায় ২৪ ঘণ্টার মধ্যেই হাতে পেয়েছি। ছবিতে যেমন দেখেছি বাস্তবে আরও প্রিমিয়াম লাগছে, বক্সটাও দারুণ!", author: "রাফিউল ইসলাম — উত্তরা, ঢাকা" },
+        { text: "২ পিস কম্বো নিয়েছিলাম — একটা নিজের, একটা ভাইকে গিফট করেছি। ফ্রি ডেলিভারি ও চেক করে নেওয়ার সুবিধা সেরা।", author: "নাফিস আহমেদ — চট্টগ্রাম" },
+        { text: "কোনো অ্যাডভান্স ছাড়াই অর্ডার করেছিলাম। হাতে পরে দেখার পর টাকা দিয়েছি, ১০০% অরিজিনাল লুক।", author: "সাব্বির হোসেন — সিলেট" }
+      ],
+      faqs: [
+        { q: "অর্ডার করতে কি কোনো অগ্রিম টাকা দিতে হবে?", a: "না, একটি টাকাও অগ্রিম লাগবে না। প্রোডাক্ট হাতে পেয়ে ডেলিভারি ম্যানের সামনে চেক করে তারপর টাকা পরিশোধ করবেন।" },
+        { q: "ডেলিভারি পেতে কতদিন সময় লাগে?", a: "ঢাকার ভেতরে ২৪–৪৮ ঘণ্টা এবং ঢাকার বাইরে সারাদেশে ৪৮–৭২ ঘণ্টার মধ্যে হোম ডেলিভারি পাবেন।" },
+        { q: "ঘড়িতে কোনো সমস্যা হলে ওয়ারেন্টি পাবো?", a: "জ্বি, আমাদের প্রতিটি ঘড়ির সাথে ১ বছরের অফিশিয়াল মেশিন সার্ভিসিং ওয়ারেন্টি থাকছে।" }
+      ]
+    };
+    /* === LANDING_CONFIG_END === */
+
+    // Optional Meta Pixel initializer
+    if (LANDING_CONFIG.facebookPixelId) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', LANDING_CONFIG.facebookPixelId);
+      window.fbq('track', 'PageView');
+    }
+
+    const st = {
+      photoIdx: 0,
+      pkgIdx: 0,
+      varIdx: 0,
+      zone: "dhaka"
+    };
+
+    const fmt = n => "৳" + Number(n || 0).toLocaleString("en-IN");
+
+    function render() {
+      document.body.classList.toggle("mode-dark-lux", Boolean(LANDING_CONFIG.darkMode));
+      document.title = `${LANDING_CONFIG.brandName} — ${LANDING_CONFIG.headline}`;
+
+      if (LANDING_CONFIG.isPreviewDemo) {
+        const rib = document.getElementById("previewRibbon");
+        rib.style.display = "flex";
+        document.getElementById("previewText").innerHTML = `<strong>হাই-কনভার্টিং ল্যান্ডিং পেজ ডেমো</strong> · 0.8s লোড স্পিড · Google Sheet + WhatsApp অটো অর্ডার`;
+        const msg = encodeURIComponent(`আসসালামু আলাইকুম! আপনাদের ল্যান্ডিং পেজ ডেমোটি দেখলাম — আমার প্রোডাক্টের জন্য এরকম একটি ল্যান্ডিং পেজ বানাতে চাই।`);
+        document.getElementById("previewCta").href = `https://wa.me/${LANDING_CONFIG.agencyWhatsapp}?text=${msg}`;
+      }
+
+      document.getElementById("offerStrip").textContent = LANDING_CONFIG.offerStrip;
+      document.getElementById("brandMark").textContent = LANDING_CONFIG.brandMark;
+      document.getElementById("brandName").textContent = LANDING_CONFIG.brandName;
+      document.getElementById("hotlineText").textContent = LANDING_CONFIG.hotline;
+      document.getElementById("hotlineLink").href = `tel:${LANDING_CONFIG.hotline.replace(/\D/g, "")}`;
+
+      document.getElementById("heroHeadline").textContent = LANDING_CONFIG.headline;
+      document.getElementById("heroSub").textContent = LANDING_CONFIG.subheadline;
+      document.getElementById("savePill").textContent = LANDING_CONFIG.saveBadge;
+      document.getElementById("heroOldPrice").textContent = `রেগুলার প্রাইস ${fmt(LANDING_CONFIG.oldPrice)}`;
+      document.getElementById("heroPrice").textContent = fmt(LANDING_CONFIG.heroPrice);
+      document.getElementById("heroPriceNote").textContent = LANDING_CONFIG.priceNote;
+
+      const photos = LANDING_CONFIG.photos || [];
+      document.getElementById("mainPhoto").src = photos[st.photoIdx] || photos[0] || "";
+      document.getElementById("thumbRow").innerHTML = photos.map((src, i) => `
+        <button type="button" class="thumb-btn ${i === st.photoIdx ? "active" : ""}" data-pidx="${i}">
+          <img src="${src}" alt="Preview ${i + 1}" />
+        </button>
+      `).join("");
+      document.querySelectorAll("[data-pidx]").forEach(b => b.addEventListener("click", () => { st.photoIdx = Number(b.dataset.pidx); render(); }));
+
+      document.getElementById("benefitsTitle").textContent = LANDING_CONFIG.benefitsTitle;
+      document.getElementById("benefitList").innerHTML = (LANDING_CONFIG.benefits || []).map(txt => `
+        <div class="benefit-item">
+          <span class="check-circle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span>${txt}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("revList").innerHTML = (LANDING_CONFIG.reviews || []).map(r => `
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p>"${r.text}"</p>
+          <div class="rev-by">— ${r.author}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("pkgGrid").innerHTML = (LANDING_CONFIG.packages || []).map((p, i) => `
+        <button type="button" class="pkg-opt ${i === st.pkgIdx ? "active" : ""}" data-pkg="${i}">
+          <div class="pkg-left">
+            <span class="radio-ring"></span>
+            <div>
+              <div class="pkg-title">${p.title}${p.badge ? `<span class="pkg-badge">${p.badge}</span>` : ""}</div>
+              <div class="pkg-sub">${p.sub}</div>
+            </div>
+          </div>
+          <span class="pkg-price">${fmt(p.price)}</span>
+        </button>
+      `).join("");
+      document.querySelectorAll("[data-pkg]").forEach(b => b.addEventListener("click", () => { st.pkgIdx = Number(b.dataset.pkg); render(); }));
+
+      document.getElementById("variantPills").innerHTML = (LANDING_CONFIG.variants || []).map((v, i) => `
+        <button type="button" class="var-pill ${i === st.varIdx ? "active" : ""}" data-var="${i}">${v}</button>
+      `).join("");
+      document.querySelectorAll("[data-var]").forEach(b => b.addEventListener("click", () => { st.varIdx = Number(b.dataset.var); render(); }));
+
+      const activePkg = LANDING_CONFIG.packages[st.pkgIdx];
+      const baseDel = st.zone === "dhaka" ? LANDING_CONFIG.dhakaDelivery : LANDING_CONFIG.outsideDelivery;
+      const delFee = activePkg.freeDelivery ? 0 : baseDel;
+      const total = activePkg.price + delFee;
+
+      document.getElementById("zDhaka").classList.toggle("active", st.zone === "dhaka");
+      document.getElementById("zOutside").classList.toggle("active", st.zone === "outside");
+      document.getElementById("zDhakaP").textContent = activePkg.freeDelivery ? "ফ্রি!" : fmt(LANDING_CONFIG.dhakaDelivery);
+      document.getElementById("zOutsideP").textContent = activePkg.freeDelivery ? "ফ্রি!" : fmt(LANDING_CONFIG.outsideDelivery);
+
+      document.getElementById("billPkgLabel").textContent = activePkg.title;
+      document.getElementById("billSub").textContent = fmt(activePkg.price);
+      document.getElementById("billDel").textContent = delFee === 0 ? "ফ্রি!" : fmt(delFee);
+      document.getElementById("billTotal").textContent = fmt(total);
+      document.getElementById("confirmBtnLabel").textContent = `অর্ডার কনফার্ম করুন — ${fmt(total)}`;
+      document.getElementById("stickyPrice").textContent = fmt(activePkg.price);
+
+      document.getElementById("faqList").innerHTML = (LANDING_CONFIG.faqs || []).map((f, i) => `
+        <details class="faq-item" ${i === 0 ? "open" : ""}>
+          <summary>${f.q}</summary>
+          <p>${f.a}</p>
+        </details>
+      `).join("");
+
+      document.getElementById("footerLine").textContent = `© ${new Date().getFullYear()} ${LANDING_CONFIG.brandName} · High-Speed Landing Page by ${LANDING_CONFIG.agencyName}`;
+    }
+
+    document.getElementById("zDhaka").addEventListener("click", () => { st.zone = "dhaka"; render(); });
+    document.getElementById("zOutside").addEventListener("click", () => { st.zone = "outside"; render(); });
+
+    document.getElementById("confirmOrderBtn").addEventListener("click", async () => {
+      const name = document.getElementById("fName").value.trim();
+      const phone = document.getElementById("fPhone").value.replace(/\D/g, "");
+      const address = document.getElementById("fAddress").value.trim();
+      const err = document.getElementById("errBox");
+
+      if (!name || phone.length < 11 || !address) {
+        err.style.display = "block";
+        return;
+      }
+      err.style.display = "none";
+
+      const btn = document.getElementById("confirmOrderBtn");
+      btn.disabled = true;
+
+      const pkg = LANDING_CONFIG.packages[st.pkgIdx];
+      const variant = LANDING_CONFIG.variants[st.varIdx] || "Standard";
+      const baseDel = st.zone === "dhaka" ? LANDING_CONFIG.dhakaDelivery : LANDING_CONFIG.outsideDelivery;
+      const delFee = pkg.freeDelivery ? 0 : baseDel;
+      const total = pkg.price + delFee;
+      const orderId = "LP-" + Math.floor(10000 + Math.random() * 90000);
+      const zoneText = st.zone === "dhaka" ? "ঢাকার ভেতরে" : "ঢাকার বাইরে";
+
+      const payload = {
+        orderId,
+        brand: LANDING_CONFIG.brandName,
+        packageTitle: pkg.title,
+        variant,
+        name,
+        phone,
+        address,
+        zone: zoneText,
+        subtotal: pkg.price,
+        delivery: delFee,
+        total
+      };
+
+      // 1. Save automatically to client's FREE Google Sheet if connected
+      if (LANDING_CONFIG.googleSheetWebhookUrl) {
+        try {
+          await fetch(LANDING_CONFIG.googleSheetWebhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch {}
+      }
+
+      // 2. Fire Meta Pixel Purchase event if connected
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Purchase", { value: total, currency: "BDT", content_name: pkg.title });
+      }
+
+      // 3. Show crisp instant confirmation receipt + WhatsApp direct copy button
+      const receipt = [
+        `অর্ডার আইডি: #${orderId}`,
+        `প্রোডাক্ট: ${pkg.title}`,
+        `ভ্যারিয়েন্ট: ${variant}`,
+        `ডেলিভারি এরিয়া: ${zoneText} (${delFee === 0 ? "ফ্রি" : fmt(delFee)})`,
+        `সর্বমোট বিল: ${fmt(total)} (ক্যাশ অন ডেলিভারি)`,
+        `----------------------`,
+        `নাম: ${name}`,
+        `মোবাইল: ${phone}`,
+        `ঠিকানা: ${address}`
+      ].join("\n");
+
+      document.getElementById("receiptText").textContent = receipt;
+      document.getElementById("waReceiptBtn").href = `https://wa.me/${LANDING_CONFIG.shopWhatsapp}?text=${encodeURIComponent("*নতুন ল্যান্ডিং পেজ অর্ডার*\n\n" + receipt)}`;
+      document.getElementById("formContainer").style.display = "none";
+      document.getElementById("successBox").classList.add("show");
+      btn.disabled = false;
+    });
+
+    // Hide sticky bar when user reaches the embedded order form
+    const orderSec = document.getElementById("order-form");
+    const stickyBar = document.getElementById("stickyCta");
+    if ("IntersectionObserver" in window && orderSec && stickyBar) {
+      new IntersectionObserver(([entry]) => {
+        stickyBar.classList.toggle("hidden", entry.isIntersecting);
+      }, { threshold: 0.12 }).observe(orderSec);
+    }
+
+    render();
+  </script>
+</body>
+</html>

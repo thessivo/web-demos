@@ -387,8 +387,9 @@
       <h1 data-i18n="heroTitle">Turn Your Facebook Page Into a <span>24/7 Order Machine</span></h1>
       <p data-i18n="heroSub">Stop losing customers waiting in Messenger inbox. Get a fast bilingual mobile order website with automatic Dhaka delivery calculation and 1-click WhatsApp checkout — with ৳0 monthly hosting.</p>
       <div class="hero-btns">
-        <a id="heroDemoLink" href="../demos/sample-dhaka-wear/index.html" target="_blank" class="btn-primary" data-i18n="btnDemo">Try Live Store Demo →</a>
-        <a id="heroWa" href="#" target="_blank" rel="noopener" class="btn-wa" data-i18n="btnWa">💬 Request Free Preview Demo</a>
+        <a id="heroLpLink" href="../demos/landing-page-demo/index.html" target="_blank" class="btn-wa" data-i18n="btnLp">⚡ Live Facebook Ad Landing Page →</a>
+        <a id="heroDemoLink" href="../demos/sample-dhaka-wear/index.html" target="_blank" class="btn-primary" data-i18n="btnDemo">Try Full Store Demo →</a>
+        <a id="heroWa" href="#" target="_blank" rel="noopener" class="btn-primary" style="background:var(--accent);" data-i18n="btnWa">💬 Request Free Preview</a>
       </div>
       <div class="metrics">
         <div class="metric-card">
@@ -443,12 +444,15 @@
             <span class="demo-chip">WhatsApp + Messenger Cart</span>
             <span class="demo-chip">bKash / COD Ready</span>
           </div>
-          <a id="spotDemoLink" href="../demos/sample-dhaka-wear/index.html" target="_blank" class="btn-wa" style="display:inline-block;" data-i18n="openDemo">Open Live Demo Store ↗</a>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a id="spotDemoLink" href="../demos/sample-dhaka-wear/index.html" target="_blank" class="btn-wa" style="display:inline-block;" data-i18n="openDemo">Open Store Demo ↗</a>
+            <a id="spotLpLink" href="../demos/landing-page-demo/index.html" target="_blank" class="btn-primary" style="display:inline-block; background:#fbbf24; color:#0f172a;" data-i18n="openLpDemo">Open Landing Page Demo ↗</a>
+          </div>
         </div>
         <div class="demo-preview-box">
           <div class="demo-thumbs">
-            <img src="assets/panjabi-emerald.jpg" alt="Emerald Panjabi Demo" />
-            <img src="assets/shawl-charcoal.jpg" alt="Kashmiri Shawl Demo" />
+            <img src="assets/poedagar-615.jpg" alt="Facebook Ad Landing Page Demo" />
+            <img src="assets/panjabi-emerald.jpg" alt="Emerald Panjabi Store Demo" />
             <img src="assets/panjabi-ivory.jpg" alt="Ivory Panjabi Demo" />
           </div>
           <div style="font-size:13px; color:#cbd5e1;" data-i18n="demoNote">We build a custom preview for YOUR shop first — you only pay if you love it.</div>
@@ -534,7 +538,8 @@
       name: "Thessivo Web Studio",
       mark: "TW",
       whatsapp: "8801617766022",
-      sampleDemoUrl: "../demos/sample-dhaka-wear/index.html", // Replace with your live URL if deploying portfolio standalone
+      sampleDemoUrl: "../demos/sample-dhaka-wear/index.html",
+      landingDemoUrl: "../demos/landing-page-demo/index.html",
       defaultLang: "bn"
     };
 
@@ -544,8 +549,10 @@
         heroTag: "Built for Bangladesh F-Commerce & Local Businesses",
         heroTitle: "Turn Your Facebook Page Into a <span>24/7 Order Machine</span>",
         heroSub: "Stop losing customers waiting in Messenger inbox. Get a fast bilingual mobile order website with automatic Dhaka delivery calculation and 1-click WhatsApp checkout — with ৳0 monthly hosting.",
-        btnDemo: "Try Live Store Demo →",
-        btnWa: "💬 Request Free Preview Demo",
+        btnLp: "⚡ Live FB Ad Landing Page →",
+        btnDemo: "Full Store Demo →",
+        btnWa: "💬 Free Preview",
+        openLpDemo: "Open 0.8s Landing Page ↗",
         m1: "Launch Turnaround",
         m2: "Lifetime Free Hosting",
         m3: "Pay Half Only After Preview",
@@ -604,8 +611,10 @@
         heroTag: "বাংলাদেশের F-Commerce ও লোকাল বিজনেসের জন্য তৈরি",
         heroTitle: "আপনার ফেসবুক পেজকে <span>২৪/৭ অটো অর্ডার স্টোরে</span> রূপান্তর করুন",
         heroSub: "ইনবক্সে 'দাম কত?' উত্তর দিতে দিতে কাস্টমার হারানো বন্ধ করুন। বাংলা+ইংরেজি মোবাইল অর্ডার ওয়েবসাইট, অটো ডেলিভারি চার্জ ও ১-ক্লিক হোয়াটসঅ্যাপ চেকআউট — কোনো মাসিক হোস্টিং বিল ছাড়াই!",
-        btnDemo: "লাইভ স্টোর ডেমো দেখুন →",
-        btnWa: "💬 ফ্রি প্রিভিউ ডেমো চান",
+        btnLp: "⚡ লাইভ FB অ্যাড ল্যান্ডিং পেজ →",
+        btnDemo: "ফুল স্টোর ডেমো দেখুন →",
+        btnWa: "💬 ফ্রি ডেমো চান",
+        openLpDemo: "০.৮s ল্যান্ডিং পেজ দেখুন ↗",
         m1: "ডেলিভারি সময়",
         m2: "আজীবন ফ্রি হোস্টিং",
         m3: "ডেমো পছন্দ হলে অর্ধেক অ্যাডভান্স",
@@ -670,6 +679,8 @@
       document.getElementById("heroWa").href = waHref;
       document.getElementById("heroDemoLink").href = STUDIO_CONFIG.sampleDemoUrl;
       document.getElementById("spotDemoLink").href = STUDIO_CONFIG.sampleDemoUrl;
+      document.getElementById("heroLpLink").href = STUDIO_CONFIG.landingDemoUrl;
+      document.getElementById("spotLpLink").href = STUDIO_CONFIG.landingDemoUrl;
       document.querySelectorAll(".wa-pkg").forEach(a => {
         const msg = encodeURIComponent(`Assalamu Alaikum! I want to book the ${a.dataset.pkg} package from ${STUDIO_CONFIG.name}.`);
         a.href = `https://wa.me/${STUDIO_CONFIG.whatsapp}?text=${msg}`;
